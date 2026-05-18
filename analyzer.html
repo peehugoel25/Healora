@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Skin Analyzer – Healora</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-q{margin-bottom:1.6rem;}
+    .quiz-q-label{font-weight:600;color:var(--green-deep);font-size:.92rem;margin-bottom:.65rem;display:flex;align-items:center;gap:.5rem;}
+    .quiz-q-sub{font-size:.78rem;color:var(--text-light);margin-bottom:.6rem;}
+    /* Single-select radio options */
+    .opt-radio{display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem;border:1.5px solid var(--green-pale);border-radius:var(--radius-sm);margin-bottom:.38rem;cursor:pointer;transition:var(--transition);font-size:.88rem;color:var(--text-mid);}
+    .opt-radio:hover{border-color:var(--green-light);background:var(--green-mist);}
+    .opt-radio input{accent-color:var(--green-mid);width:16px;height:16px;flex-shrink:0;}
+    .opt-radio.selected{border-color:var(--green-light);background:var(--green-mist);font-weight:500;}
+    /* Multi-select checkbox options */
+    .opt-check{display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;border:1.5px solid var(--green-pale);border-radius:var(--radius-sm);margin-bottom:.38rem;cursor:pointer;transition:var(--transition);font-size:.88rem;color:var(--text-mid);}
+    .opt-check:hover{border-color:var(--green-light);background:var(--green-mist);}
+    .opt-check input{accent-color:var(--green-mid);width:16px;height:16px;flex-shrink:0;}
+    .opt-check.selected{border-color:var(--green-light);background:var(--green-mist);font-weight:500;}
+    /* Step indicator */
+    .step-dots{display:flex;gap:6px;justify-content:center;margin-bottom:1.5rem;}
+    .step-dot{width:10px;height:10px;border-radius:50%;background:var(--green-mist);transition:var(--transition);}
+    .step-dot.active{background:var(--green-light);transform:scale(1.25);}
+    .step-dot.done{background:var(--green-mid);}
+    /* Quiz step panels */
+    .quiz-step{display:none;} .quiz-step.active{display:block;}
+    /* Result badge */
+    .skin-type-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--green-light);color:#fff;border-radius:50px;padding:.3rem 1rem;font-size:.85rem;font-weight:700;margin-bottom:1rem;}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg healora-nav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">Healora<span class="brand-dot">.</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1 align-items-center flex-wrap">
+        <li class="nav-item"><a class="nav-link" href="index.html">🏠 Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="habits.html">📊 Habits</a></li>
+        <li class="nav-item"><a class="nav-link active" href="analyzer.html">🔬 Skin</a></li>
+        <li class="nav-item"><a class="nav-link" href="challenges.html">🎯 Challenges</a></li>
+        <li class="nav-item"><a class="nav-link" href="tips.html">💡 Tips</a></li>
+        <li class="nav-item"><a class="nav-link" href="journal.html">📔 Journal</a></li>
+        <li class="nav-item"><a class="nav-link" href="wellness.html">🍃 Wellness</a></li>
+        <li class="nav-item ms-1"><a href="profile.html"><img id="navAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%234caf7d'/%3E%3Ctext x='20' y='27' font-size='18' text-anchor='middle' fill='white'%3E👤%3C/text%3E%3C/svg%3E" class="nav-avatar" alt="Profile"></a></li>
+        <li class="nav-item ms-1"><button class="nav-icon-btn" id="settingsBtn" title="Settings">⚙️</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-section hero-skin" style="padding:3rem 0 2.5rem">
+  <div class="container">
+    <span class="hero-badge">🔬 Personalised Analysis</span>
+    <h1>Skin Type Analyzer</h1>
+    <p class="lead">Answer our detailed quiz to get a custom skincare routine built just for you 🌸</p>
+  </div>
+</section>
+
+<section class="section-gap">
+<div class="container">
+
+  <!-- Skin type guide -->
+  <div class="row g-3 mb-5">
+    <div class="col-12"><h3 class="text-center mb-3">Know Your Skin Type</h3></div>
+    <div class="col-6 col-md-3"><div class="healora-card text-center py-3"><div style="font-size:2.2rem">💧</div><h6 class="mt-1">Oily</h6><p style="font-size:.77rem;color:var(--text-light)">Shiny, enlarged pores, prone to blackheads & acne</p></div></div>
+    <div class="col-6 col-md-3"><div class="healora-card text-center py-3"><div style="font-size:2.2rem">🏜️</div><h6 class="mt-1">Dry</h6><p style="font-size:.77rem;color:var(--text-light)">Tight, flaky, dull, needs intense hydration</p></div></div>
+    <div class="col-6 col-md-3"><div class="healora-card text-center py-3"><div style="font-size:2.2rem">⚖️</div><h6 class="mt-1">Combination</h6><p style="font-size:.77rem;color:var(--text-light)">Oily T-zone, normal or dry cheeks</p></div></div>
+    <div class="col-6 col-md-3"><div class="healora-card text-center py-3"><div style="font-size:2.2rem">🌿</div><h6 class="mt-1">Sensitive</h6><p style="font-size:.77rem;color:var(--text-light)">Easily irritated, reactive, prone to redness</p></div></div>
+  </div>
+
+  <div class="row g-4">
+    <!-- QUIZ PANEL -->
+    <div class="col-lg-6">
+      <div class="healora-card" id="quizPanel">
+        <h4 class="mb-1">🔬 Skin Quiz</h4>
+        <p style="color:var(--text-light);font-size:.84rem;margin-bottom:1.25rem">Answer all questions for your most accurate personalised routine</p>
+
+        <!-- Step dots -->
+        <div class="step-dots" id="stepDots"></div>
+        <!-- Progress bar -->
+        <div class="progress-healora mb-4" style="height:6px"><div class="progress-healora-fill" id="quizProgress" style="width:0%"></div></div>
+
+        <!-- STEP 1: How your skin feels -->
+        <div class="quiz-step active" id="step1">
+          <div class="quiz-q">
+            <div class="quiz-q-label">1️⃣ How does your skin feel 1 hour after washing?</div>
+            <div class="quiz-q-sub">Choose the option that best describes your skin</div>
+            <label class="opt-radio"><input type="radio" name="q1" value="oily"> Very shiny and greasy all over</label>
+            <label class="opt-radio"><input type="radio" name="q1" value="combination"> Shiny on forehead/nose only (T-zone)</label>
+            <label class="opt-radio"><input type="radio" name="q1" value="dry"> Tight, uncomfortable or flaky</label>
+            <label class="opt-radio"><input type="radio" name="q1" value="sensitive"> Red, stinging or irritated</label>
+            <label class="opt-radio"><input type="radio" name="q1" value="normal"> Balanced — comfortable and normal</label>
+          </div>
+        </div>
+
+        <!-- STEP 2: Pores & texture -->
+        <div class="quiz-step" id="step2">
+          <div class="quiz-q">
+            <div class="quiz-q-label">2️⃣ How do your pores appear?</div>
+            <label class="opt-radio"><input type="radio" name="q2" value="oily"> Very visible and enlarged all over</label>
+            <label class="opt-radio"><input type="radio" name="q2" value="combination"> Enlarged mainly on nose and forehead</label>
+            <label class="opt-radio"><input type="radio" name="q2" value="dry"> Small or barely visible</label>
+            <label class="opt-radio"><input type="radio" name="q2" value="sensitive"> Variable, sometimes inflamed around them</label>
+          </div>
+        </div>
+
+        <!-- STEP 3: Breakouts (radio) -->
+        <div class="quiz-step" id="step3">
+          <div class="quiz-q">
+            <div class="quiz-q-label">3️⃣ Do you experience breakouts or acne?</div>
+            <label class="opt-radio"><input type="radio" name="q3" value="oily_acne"> Yes, frequently — oily and clogged pores</label>
+            <label class="opt-radio"><input type="radio" name="q3" value="sensitive_acne"> Yes, but more like redness and irritation</label>
+            <label class="opt-radio"><input type="radio" name="q3" value="sometimes"> Occasionally, mainly hormonal</label>
+            <label class="opt-radio"><input type="radio" name="q3" value="no"> Rarely or never</label>
+          </div>
+        </div>
+
+        <!-- STEP 4: Product reaction (radio) -->
+        <div class="quiz-step" id="step4">
+          <div class="quiz-q">
+            <div class="quiz-q-label">4️⃣ How does your skin react to new products?</div>
+            <label class="opt-radio"><input type="radio" name="q4" value="sensitive"> Often burns, stings or breaks out</label>
+            <label class="opt-radio"><input type="radio" name="q4" value="oily"> Gets more oily or congested</label>
+            <label class="opt-radio"><input type="radio" name="q4" value="dry"> Gets flaky, tight or peels</label>
+            <label class="opt-radio"><input type="radio" name="q4" value="normal"> Usually tolerates products well</label>
+          </div>
+        </div>
+
+        <!-- STEP 5: Midday appearance (radio) -->
+        <div class="quiz-step" id="step5">
+          <div class="quiz-q">
+            <div class="quiz-q-label">5️⃣ How does your skin look by midday?</div>
+            <label class="opt-radio"><input type="radio" name="q5" value="oily"> Very shiny and greasy all over</label>
+            <label class="opt-radio"><input type="radio" name="q5" value="combination"> Shiny T-zone only, cheeks normal</label>
+            <label class="opt-radio"><input type="radio" name="q5" value="dry"> Still feels tight or dry</label>
+            <label class="opt-radio"><input type="radio" name="q5" value="sensitive"> Looks red, blotchy or irritated</label>
+          </div>
+        </div>
+
+        <!-- STEP 6: Main concerns — MULTIPLE CHOICE ✅ -->
+        <div class="quiz-step" id="step6">
+          <div class="quiz-q">
+            <div class="quiz-q-label">6️⃣ What are your main skin concerns? <span style="font-size:.75rem;color:var(--green-mid);font-weight:400">(Select all that apply)</span></div>
+            <div class="quiz-q-sub">You can choose multiple options</div>
+            <label class="opt-check"><input type="checkbox" name="concerns" value="acne"> 🔴 Acne, blackheads, excess oil</label>
+            <label class="opt-check"><input type="checkbox" name="concerns" value="dryness"> 🏜️ Dryness, flakiness, dull skin</label>
+            <label class="opt-check"><input type="checkbox" name="concerns" value="sensitivity"> 🌿 Redness, sensitivity, reactions</label>
+            <label class="opt-check"><input type="checkbox" name="concerns" value="uneven"> ⚖️ Uneven texture, mixed zones</label>
+            <label class="opt-check"><input type="checkbox" name="concerns" value="pigmentation"> 🟤 Dark spots, pigmentation, uneven tone</label>
+            <label class="opt-check"><input type="checkbox" name="concerns" value="aging"> 🕰️ Fine lines, loss of firmness</label>
+            <label class="opt-check"><input type="checkbox" name="concerns" value="pores"> 🔍 Enlarged pores, congestion</label>
+          </div>
+        </div>
+
+        <!-- STEP 7: Products used — MULTIPLE CHOICE ✅ -->
+        <div class="quiz-step" id="step7">
+          <div class="quiz-q">
+            <div class="quiz-q-label">7️⃣ Which skincare steps do you currently use? <span style="font-size:.75rem;color:var(--green-mid);font-weight:400">(Select all that apply)</span></div>
+            <div class="quiz-q-sub">This helps us identify gaps in your routine</div>
+            <label class="opt-check"><input type="checkbox" name="routine" value="cleanser"> 🧴 Cleanser</label>
+            <label class="opt-check"><input type="checkbox" name="routine" value="toner"> 💦 Toner</label>
+            <label class="opt-check"><input type="checkbox" name="routine" value="serum"> ✨ Serum</label>
+            <label class="opt-check"><input type="checkbox" name="routine" value="moisturiser"> 🌸 Moisturiser</label>
+            <label class="opt-check"><input type="checkbox" name="routine" value="spf"> ☀️ Sunscreen / SPF</label>
+            <label class="opt-check"><input type="checkbox" name="routine" value="exfoliant"> 🔄 Exfoliant (AHA/BHA)</label>
+            <label class="opt-check"><input type="checkbox" name="routine" value="eyecream"> 👁️ Eye cream</label>
+            <label class="opt-check"><input type="checkbox" name="routine" value="mask"> 🌿 Face mask</label>
+            <label class="opt-check"><input type="checkbox" name="routine" value="none"> ❌ None yet — starting fresh</label>
+          </div>
+        </div>
+
+        <!-- STEP 8: Lifestyle — MULTIPLE CHOICE ✅ -->
+        <div class="quiz-step" id="step8">
+          <div class="quiz-q">
+            <div class="quiz-q-label">8️⃣ Which lifestyle factors apply to you? <span style="font-size:.75rem;color:var(--green-mid);font-weight:400">(Select all that apply)</span></div>
+            <div class="quiz-q-sub">Lifestyle significantly affects skin health</div>
+            <label class="opt-check"><input type="checkbox" name="lifestyle" value="low_water"> 💧 I drink less than 6 glasses of water daily</label>
+            <label class="opt-check"><input type="checkbox" name="lifestyle" value="poor_sleep"> 😴 I sleep less than 6 hours most nights</label>
+            <label class="opt-check"><input type="checkbox" name="lifestyle" value="high_stress"> 🧠 I experience high stress regularly</label>
+            <label class="opt-check"><input type="checkbox" name="lifestyle" value="junk_food"> 🍔 I eat a lot of sugar or processed food</label>
+            <label class="opt-check"><input type="checkbox" name="lifestyle" value="no_spf"> ☀️ I often skip sunscreen</label>
+            <label class="opt-check"><input type="checkbox" name="lifestyle" value="exercise"> 🏃 I exercise regularly (3+ times/week)</label>
+            <label class="opt-check"><input type="checkbox" name="lifestyle" value="good_sleep"> 😴 I sleep 7–9 hours most nights</label>
+            <label class="opt-check"><input type="checkbox" name="lifestyle" value="good_water"> 💧 I drink 8+ glasses of water daily</label>
+          </div>
+        </div>
+
+        <!-- Navigation buttons -->
+        <div class="d-flex justify-content-between mt-4">
+          <button class="btn-healora-outline" id="prevBtn" onclick="prevStep()" style="display:none">← Back</button>
+          <div></div>
+          <button class="btn-healora" id="nextBtn" onclick="nextStep()">Next →</button>
+          <button class="btn-healora" id="submitBtn" onclick="submitQuiz()" style="display:none">🔬 Analyse My Skin</button>
+        </div>
+        <p style="font-size:.78rem;color:var(--text-light);text-align:center;margin-top:.75rem" id="stepInfo">Step 1 of 8</p>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="col-lg-6">
+      <div class="healora-card text-center mb-4" id="skinPlaceholder" style="padding:3rem 2rem">
+        <div style="font-size:4rem;margin-bottom:.75rem">🌸</div>
+        <h5>Your personalised routine will appear here</h5>
+        <p style="color:var(--text-light);font-size:.85rem">Complete all 8 quiz steps and click Analyse</p>
+      </div>
+
+      <div class="skin-rec-card" id="skinRecCard"></div>
+
+      <!-- Quote -->
+      <div class="quote-box mt-4">
+        <p class="quote-text" id="quoteText">Loading…</p>
+        <p class="quote-author" id="quoteAuthor"></p>
+        <button onclick="loadQuote()" class="btn-healora-outline mt-2" style="color:#fff;border-color:rgba(255,255,255,.5);font-size:.8rem;padding:.3rem .8rem">🔄 New Quote</button>
+      </div>
+
+      <!-- Universal tips -->
+      <div class="healora-card mt-4">
+        <h5 class="mb-3">🌟 Universal Skin Rules</h5>
+        <div style="display:flex;flex-direction:column;gap:.5rem">
+          <div style="display:flex;gap:.6rem;font-size:.86rem;color:var(--text-mid)"><span>☀️</span><span>Apply SPF 30+ every single morning — UV causes 80% of skin ageing</span></div>
+          <div style="display:flex;gap:.6rem;font-size:.86rem;color:var(--text-mid)"><span>💧</span><span>Drink 8 glasses of water daily — hydration shows on your skin</span></div>
+          <div style="display:flex;gap:.6rem;font-size:.86rem;color:var(--text-mid)"><span>😴</span><span>Sleep 7–8 hours — skin rebuilds collagen during deep sleep</span></div>
+          <div style="display:flex;gap:.6rem;font-size:.86rem;color:var(--text-mid)"><span>🥗</span><span>Eat antioxidant-rich foods: berries, leafy greens, nuts</span></div>
+          <div style="display:flex;gap:.6rem;font-size:.86rem;color:var(--text-mid)"><span>🖐️</span><span>Never touch your face with unwashed hands</span></div>
+          <div style="display:flex;gap:.6rem;font-size:.86rem;color:var(--text-mid)"><span>🧪</span><span>Patch test every new skincare product for 48 hours</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="healora-toast" id="healToast"><span class="toast-emoji">🌿</span><span class="toast-msg"></span></div>
+<footer class="healora-footer"><div class="container"><p>🌿 <strong>Healora</strong> – Made with 💚</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="nav.js"></script>
+<script>
+const TOTAL_STEPS = 8;
+let currentStep   = 1;
+
+/* ── Step navigation ── */
+function buildDots(){
+  const container = document.getElementById('stepDots');
+  container.innerHTML = Array.from({length:TOTAL_STEPS},(_,i)=>
+    `<div class="step-dot ${i===0?'active':''}" id="dot${i+1}"></div>`).join('');
+}
+
+function updateDots(){
+  for(let i=1;i<=TOTAL_STEPS;i++){
+    const d=document.getElementById('dot'+i);
+    if(!d) continue;
+    d.className='step-dot'+(i<currentStep?' done':i===currentStep?' active':'');
+  }
+}
+
+function updateNavButtons(){
+  const prev=document.getElementById('prevBtn');
+  const next=document.getElementById('nextBtn');
+  const sub =document.getElementById('submitBtn');
+  const info=document.getElementById('stepInfo');
+  prev.style.display = currentStep>1?'':'none';
+  next.style.display = currentStep<TOTAL_STEPS?'':'none';
+  sub.style.display  = currentStep===TOTAL_STEPS?'':'none';
+  if(info) info.textContent='Step '+currentStep+' of '+TOTAL_STEPS;
+  document.getElementById('quizProgress').style.width=((currentStep-1)/(TOTAL_STEPS-1)*100)+'%';
+  updateDots();
+}
+
+function showStep(n){
+  document.querySelectorAll('.quiz-step').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('step'+n); if(el) el.classList.add('active');
+}
+
+function nextStep(){
+  if(currentStep<TOTAL_STEPS){
+    currentStep++;
+    showStep(currentStep);
+    updateNavButtons();
+  }
+}
+function prevStep(){
+  if(currentStep>1){
+    currentStep--;
+    showStep(currentStep);
+    updateNavButtons();
+  }
+}
+
+/* ── Highlight selected options ── */
+document.addEventListener('change',function(e){
+  const inp = e.target;
+  if(inp.type==='radio'){
+    // Clear siblings
+    document.querySelectorAll(`input[name="${inp.name}"]`).forEach(i=>i.closest('label').classList.remove('selected'));
+    inp.closest('label').classList.add('selected');
+  }
+  if(inp.type==='checkbox'){
+    inp.closest('label').classList.toggle('selected', inp.checked);
+  }
+});
+
+/* ── Skin DB ── */
+const SKIN_DB = {
+  oily:{
+    icon:'💧', name:'Oily',
+    am:['🧴 Foaming/gel cleanser with salicylic acid','💦 Alcohol-free BHA toner (salicylic acid 2%)','✨ Niacinamide serum 10% — controls shine & minimises pores','🌸 Lightweight, oil-free gel moisturiser','☀️ Non-comedogenic SPF 50 (gel formula)'],
+    pm:['🧴 Oil cleanser → gel cleanser (double cleanse)','🔄 BHA exfoliant 3×/week','✨ Retinol serum (start 2×/week)','🌸 Light gel moisturiser or sleeping mask'],
+    star:['Salicylic Acid — unclogs pores & reduces blackheads','Niacinamide — shrinks pores, controls sebum, brightens','Retinol — speeds cell turnover, clears congestion','Clay — absorbs excess oil in weekly masks','Zinc — regulates sebum production'],
+    avoid:['Heavy occlusive creams (shea butter, petrolatum)','Coconut oil directly on face','Alcohol-heavy toners that trigger rebound oiliness','Over-washing (strips barrier → more oil)'],
+    life:['💧 Drink 8+ glasses of water — dehydration worsens oil','🍎 Reduce sugar and dairy (acne link)','😴 Change pillowcase every 2–3 days','🖐️ Keep hands away from face']
+  },
+  dry:{
+    icon:'🏜️', name:'Dry',
+    am:['🧴 Gentle cream/milk cleanser (no sulfates)','💦 Hydrating toner (glycerin, rose water, or centella)','✨ Hyaluronic acid serum on damp skin','🌸 Rich ceramide + peptide moisturiser','☀️ Moisturising SPF 30+ (cream formula)'],
+    pm:['🧴 Cream cleanser only (skip double cleanse)','🔄 Gentle lactic acid 1×/week (AHA)','✨ Squalane or rosehip face oil','🌸 Ultra-rich night cream or occlusive sleeping mask'],
+    star:['Hyaluronic Acid — draws moisture deep into skin','Ceramides — repairs damaged skin barrier','Glycerin — humectant, seals in moisture','Squalane — lightweight oil that mimics natural sebum','Lactic Acid — gentle exfoliation without stripping'],
+    avoid:['Foaming sulfate cleansers','Hot water when washing face (use lukewarm)','Alcohol or fragrance in products','Over-exfoliating','Skipping moisturiser even in summer'],
+    life:['💧 Drink 10+ glasses of water daily','🥑 Eat healthy fats: avocado, salmon, walnuts','😴 Use a humidifier while sleeping','🧣 Protect skin from cold wind']
+  },
+  combination:{
+    icon:'⚖️', name:'Combination',
+    am:['🧴 Gentle balanced gel cleanser','💦 Balancing toner (niacinamide or green tea)','✨ Vitamin C serum across whole face','🌸 Lightweight gel on T-zone, richer cream on cheeks','☀️ Gel SPF 30–50'],
+    pm:['🧴 Micellar water → gentle foam cleanser','🔄 BHA on T-zone 2–3×/week only','✨ Niacinamide serum for balance','🌸 Light moisturiser T-zone, richer on cheeks'],
+    star:['Niacinamide — balances oily T-zone & hydrates dry areas','Vitamin C — brightens and evens skin tone','BHA — targets T-zone pores specifically','Centella Asiatica — calms mixed zones','Hyaluronic Acid — hydrates without adding oil'],
+    avoid:['Heavy all-over creams on oily areas','Drying toners applied all over face','One-size-fits-all thick creams','Over-exfoliating the full face'],
+    life:['⚖️ Use zone-specific products (T-zone vs cheeks)','💧 Stay hydrated — dehydration worsens oil production','🥗 Eat a balanced diet rich in omega-3s','😴 7–8 hours sleep for hormonal balance']
+  },
+  sensitive:{
+    icon:'🌿', name:'Sensitive',
+    am:['🧴 Fragrance-free gentle cream cleanser','💦 Calming toner (aloe vera, centella, chamomile)','✨ Ceramide or barrier-repair serum','🌸 Fragrance-free, calming moisturiser','☀️ Mineral SPF 30+ (zinc oxide — no chemical filters)'],
+    pm:['🧴 Micellar water gentle cleanse — no rubbing','🔄 Skip exfoliation unless calm (1×/week max)','✨ Azelaic acid or azulene serum for redness','🌸 Fragrance-free barrier repair night cream'],
+    star:['Centella Asiatica — calms inflammation and repairs barrier','Ceramides — strengthens compromised skin barrier','Azelaic Acid — gentle for acne and redness','Zinc Oxide SPF — mineral, no chemical irritants','Aloe Vera — soothes redness immediately'],
+    avoid:['Fragrance in any product (even "natural" fragrance)','Essential oils directly on skin','Physical scrubs or harsh exfoliants','Hot water','Trying multiple new products at once'],
+    life:['🌿 Keep routine minimal — fewer products = fewer reactions','🧪 Patch test everything for 48 hours first','🥣 Anti-inflammatory diet: turmeric, green tea, berries','😴 Manage stress — cortisol triggers flare-ups']
+  }
+};
+
+/* ── Detect skin type from answers ── */
+function detectSkinType(){
+  const votes = {oily:0, dry:0, combination:0, sensitive:0};
+  // Radio questions (q1–q5)
+  ['q1','q2','q4','q5'].forEach(name=>{
+    const sel = document.querySelector(`input[name="${name}"]:checked`);
+    if(sel && votes[sel.value]!==undefined) votes[sel.value]++;
+  });
+  const q3 = document.querySelector('input[name="q3"]:checked');
+  if(q3){
+    if(q3.value==='oily_acne')    votes.oily+=2;
+    if(q3.value==='sensitive_acne') votes.sensitive+=2;
+  }
+  // Multi-choice concerns (q6)
+  document.querySelectorAll('input[name="concerns"]:checked').forEach(cb=>{
+    if(cb.value==='acne')        votes.oily+=1.5;
+    if(cb.value==='dryness')     votes.dry+=1.5;
+    if(cb.value==='sensitivity') votes.sensitive+=1.5;
+    if(cb.value==='uneven')      votes.combination+=1.5;
+    if(cb.value==='pores')       votes.oily+=0.5;
+  });
+  return Object.entries(votes).sort((a,b)=>b[1]-a[1])[0][0];
+}
+
+function getRoutineGaps(){
+  const used = Array.from(document.querySelectorAll('input[name="routine"]:checked')).map(c=>c.value);
+  const gaps = [];
+  if(!used.includes('spf'))        gaps.push('☀️ <strong>Sunscreen</strong> — most important step you\'re missing!');
+  if(!used.includes('serum'))      gaps.push('✨ <strong>Targeted serum</strong> — Vitamin C or Niacinamide');
+  if(!used.includes('toner'))      gaps.push('💦 <strong>Toner</strong> — balances skin pH after cleansing');
+  if(!used.includes('exfoliant'))  gaps.push('🔄 <strong>Exfoliant</strong> (AHA/BHA) — 1–2×/week for cell renewal');
+  return gaps;
+}
+
+function getLifestyleAlerts(){
+  const factors = Array.from(document.querySelectorAll('input[name="lifestyle"]:checked')).map(c=>c.value);
+  const alerts  = [];
+  if(factors.includes('low_water'))  alerts.push('⚠️ Low water intake is likely showing on your skin — aim for 8+ glasses.');
+  if(factors.includes('poor_sleep')) alerts.push('⚠️ Under 6 hours sleep is visible on skin — collagen repairs during deep sleep.');
+  if(factors.includes('high_stress')) alerts.push('⚠️ High stress raises cortisol — major cause of breakouts and dullness.');
+  if(factors.includes('junk_food'))  alerts.push('⚠️ High sugar diet accelerates skin ageing and causes inflammation.');
+  if(factors.includes('no_spf'))     alerts.push('⚠️ Skipping SPF causes 80% of skin ageing — start using it daily!');
+  if(factors.includes('exercise'))   alerts.push('✅ Regular exercise boosts skin circulation. Great habit!');
+  if(factors.includes('good_sleep')) alerts.push('✅ Excellent sleep routine! Your skin is repairing well.');
+  if(factors.includes('good_water')) alerts.push('✅ Great hydration habits — this shows in your skin glow!');
+  return alerts;
+}
+
+/* ── Submit & render results ── */
+function submitQuiz(){
+  const type = detectSkinType();
+  const rec  = SKIN_DB[type];
+  const gaps = getRoutineGaps();
+  const alerts = getLifestyleAlerts();
+  const concerns = Array.from(document.querySelectorAll('input[name="concerns"]:checked')).map(c=>c.value);
+
+  document.getElementById('skinPlaceholder').style.display='none';
+  const card = document.getElementById('skinRecCard');
+
+  card.innerHTML = `
+    <div class="d-flex align-items-center gap-2 mb-3">
+      <span style="font-size:2.2rem">${rec.icon}</span>
+      <div>
+        <h4 class="mb-0">Your Skin Type: ${rec.name}</h4>
+        <span class="skin-type-badge">${rec.icon} ${rec.name} Skin</span>
+      </div>
+    </div>
+
+    ${alerts.length ? `
+    <div style="margin-bottom:1.1rem">
+      <h6 class="text-green mb-2">📊 Your Lifestyle Insights</h6>
+      ${alerts.map(a=>`<div style="font-size:.83rem;padding:.45rem .75rem;background:${a.startsWith('⚠️')?'rgba(255,193,7,.12)':'var(--green-mist)'};border-radius:8px;margin-bottom:.3rem">${a}</div>`).join('')}
+    </div>` : ''}
+
+    ${gaps.length ? `
+    <div style="margin-bottom:1.1rem;padding:.9rem;background:#fff3e0;border-radius:10px;border-left:4px solid #ffb74d">
+      <h6 style="color:#e65100;margin-bottom:.5rem">🚨 Missing from Your Routine</h6>
+      ${gaps.map(g=>`<div style="font-size:.82rem;color:#bf360c;margin-bottom:.25rem">${g}</div>`).join('')}
+    </div>` : `<div style="margin-bottom:1rem;padding:.75rem;background:var(--green-mist);border-radius:10px"><span style="font-size:.83rem;color:var(--green-deep)">✅ Good routine foundation! Now optimise it below.</span></div>`}
+
+    <h6 class="text-green mb-2">🌅 Morning Routine (AM)</h6>
+    <ol style="padding-left:1.1rem;margin-bottom:1rem">${rec.am.map(s=>`<li style="font-size:.85rem;color:var(--text-mid);margin-bottom:.28rem">${s}</li>`).join('')}</ol>
+
+    <h6 class="text-green mb-2">🌙 Evening Routine (PM)</h6>
+    <ol style="padding-left:1.1rem;margin-bottom:1rem">${rec.pm.map(s=>`<li style="font-size:.85rem;color:var(--text-mid);margin-bottom:.28rem">${s}</li>`).join('')}</ol>
+
+    <h6 class="text-green mb-2">⭐ Key Ingredients to Look For</h6>
+    <ul style="padding-left:1.1rem;margin-bottom:1rem">${rec.star.map(s=>`<li style="font-size:.83rem;color:var(--text-mid);margin-bottom:.25rem">${s}</li>`).join('')}</ul>
+
+    <h6 style="color:#ef5350;margin-bottom:.5rem">🚫 Ingredients to Avoid</h6>
+    <ul style="padding-left:1.1rem;margin-bottom:1rem">${rec.avoid.map(s=>`<li style="font-size:.83rem;color:var(--text-mid);margin-bottom:.25rem">${s}</li>`).join('')}</ul>
+
+    <h6 class="text-green mb-2">🌿 Lifestyle Tips</h6>
+    <ul style="padding-left:1.1rem;margin-bottom:1rem">${rec.life.map(s=>`<li style="font-size:.83rem;color:var(--text-mid);margin-bottom:.25rem">${s}</li>`).join('')}</ul>
+
+    <div class="d-flex gap-2 flex-wrap mt-3">
+      <button onclick="retakeQuiz()" class="btn-healora-outline" style="font-size:.82rem;padding:.45rem 1rem">🔄 Retake Quiz</button>
+      <button onclick="window.print()" class="btn-healora" style="font-size:.82rem;padding:.45rem 1rem">🖨️ Print Routine</button>
+    </div>`;
+
+  card.classList.add('show');
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+
+  // Save to profile
+  const p = JSON.parse(localStorage.getItem('healora_profile')||'{}');
+  p.skinType = type;
+  localStorage.setItem('healora_profile', JSON.stringify(p));
+
+  showToast('✨ Analysis complete! Skin type: '+rec.name);
+  if(typeof sendNotif==='function') sendNotif('🌸 Skin Analysis','Done! Your type: '+rec.name);
+}
+
+function retakeQuiz(){
+  currentStep=1;
+  document.querySelectorAll('input[type="radio"]').forEach(i=>{ i.checked=false; i.closest('label').classList.remove('selected'); });
+  document.querySelectorAll('input[type="checkbox"]').forEach(i=>{ i.checked=false; i.closest('label').classList.remove('selected'); });
+  document.getElementById('skinRecCard').classList.remove('show');
+  document.getElementById('skinRecCard').innerHTML='';
+  document.getElementById('skinPlaceholder').style.display='block';
+  showStep(1); updateNavButtons();
+}
+
+/* ── Quote ── */
+const QUOTES=[
+  {q:"Your skin is a reflection of your inner health.",a:"Healora"},
+  {q:"Healthy skin is a reflection of overall wellness.",a:"Dr Howard Murad"},
+  {q:"Beauty begins the moment you decide to be yourself.",a:"Coco Chanel"},
+  {q:"Take care of your skin — it's the only one you have.",a:"Healora"},
+];
+async function loadQuote(){
+  const te=document.getElementById('quoteText'), ae=document.getElementById('quoteAuthor');
+  if(!te) return; te.textContent='…';
+  try{
+    const r=await fetch('https://api.quotable.io/random?tags=inspirational,wellness&maxLength=150');
+    const d=await r.json(); te.textContent=d.content; if(ae) ae.textContent='— '+d.author;
+  }catch{
+    const f=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+    te.textContent=f.q; if(ae) ae.textContent='— '+f.a;
+  }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  buildDots(); updateNavButtons(); loadQuote();
+  const av=localStorage.getItem('healora_avatar');
+  if(av){ const img=document.getElementById('navAvatarImg'); if(img) img.src=av; }
+});
+</script>
+</body>
+</html>

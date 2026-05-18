@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Tips – Healora</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg healora-nav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">Healora<span class="brand-dot">.</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1 align-items-center flex-wrap">
+        <li class="nav-item"><a class="nav-link" href="index.html">🏠 Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="habits.html">📊 Habits</a></li>
+        <li class="nav-item"><a class="nav-link" href="analyzer.html">🔬 Skin</a></li>
+        <li class="nav-item"><a class="nav-link " href="challenges.html">🎯 Challenges</a></li>
+        <li class="nav-item"><a class="nav-link active" href="tips.html">💡 Tips</a></li>
+        <li class="nav-item"><a class="nav-link " href="journal.html">📔 Journal</a></li>
+        <li class="nav-item"><a class="nav-link" href="wellness.html">🍃 Wellness</a></li>
+        <li class="nav-item ms-1"><a href="profile.html"><img id="navAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%234caf7d'/%3E%3Ctext x='20' y='27' font-size='18' text-anchor='middle' fill='white'%3E👤%3C/text%3E%3C/svg%3E" class="nav-avatar" alt="Profile"></a></li>
+        <li class="nav-item ms-1"><button class="nav-icon-btn" id="settingsBtn" title="Settings">⚙️</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero-section hero-tips" style="padding:3rem 0 2.5rem">
+  <div class="container">
+    <span class="hero-badge">💡 Expert Guidance</span>
+    <h1>Health & Wellness Tips</h1>
+    <p class="lead">Science-backed advice for a healthier, glowing life 🌿</p>
+  </div>
+</section>
+
+<!-- Category Tabs -->
+<section class="section-gap">
+  <div class="container">
+
+    <!-- Tab Nav -->
+    <ul class="nav nav-pills justify-content-center mb-5 flex-wrap gap-2" id="tipsTabs">
+      <li class="nav-item">
+        <button class="nav-link active" data-tab="nutrition" onclick="switchTab('nutrition', this)"
+          style="background:var(--green-deep);color:#fff;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:500">
+          🥗 Nutrition
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-tab="skincare" onclick="switchTab('skincare', this)"
+          style="border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--text-mid);border:1.5px solid var(--green-pale)">
+          🌸 Skincare
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-tab="fitness" onclick="switchTab('fitness', this)"
+          style="border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--text-mid);border:1.5px solid var(--green-pale)">
+          🏋️ Fitness
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-tab="stress" onclick="switchTab('stress', this)"
+          style="border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--text-mid);border:1.5px solid var(--green-pale)">
+          🧘 Stress & Sleep
+        </button>
+      </li>
+    </ul>
+
+    <!-- Nutrition Tips -->
+    <div id="tab-nutrition">
+      <h3 class="text-center mb-4">🥗 Healthy Eating Tips</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>🌈 Eat the Rainbow</h5>
+            <ul>
+              <li>Include 5 portions of varied coloured fruits & vegetables daily</li>
+              <li>Each colour provides different antioxidants and nutrients</li>
+              <li>Red: lycopene (tomatoes, peppers) → heart health</li>
+              <li>Orange: beta-carotene (carrots, mango) → skin health</li>
+              <li>Green: folate & iron (spinach, broccoli) → energy</li>
+              <li>Purple: anthocyanins (berries, aubergine) → brain health</li>
+            </ul>
+          </div>
+          <div class="tip-category mt-3">
+            <h5>💧 Hydration is Everything</h5>
+            <ul>
+              <li>Drink at least 8 glasses (2 litres) of water daily</li>
+              <li>Start your morning with a glass of warm lemon water</li>
+              <li>Herbal teas count towards your fluid intake</li>
+              <li>Eat water-rich foods: cucumber, watermelon, celery</li>
+              <li>Dehydration causes dull skin, fatigue and poor concentration</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>🧬 Nutrients for Glowing Skin</h5>
+            <ul>
+              <li><strong>Vitamin C</strong> – oranges, bell peppers → collagen synthesis</li>
+              <li><strong>Vitamin E</strong> – almonds, sunflower seeds → skin protection</li>
+              <li><strong>Omega-3</strong> – salmon, flaxseed, walnuts → anti-inflammation</li>
+              <li><strong>Zinc</strong> – pumpkin seeds, lentils → acne control</li>
+              <li><strong>Biotin</strong> – eggs, sweet potato → hair & nail health</li>
+              <li><strong>Collagen</strong> – bone broth, vitamin C-rich foods → skin elasticity</li>
+            </ul>
+          </div>
+          <div class="tip-category mt-3">
+            <h5>🚫 Foods to Limit</h5>
+            <ul>
+              <li>Reduce refined sugar – triggers inflammation and breakouts</li>
+              <li>Limit processed/fast food – high in trans fats and salt</li>
+              <li>Moderate dairy if prone to acne (hormonal link)</li>
+              <li>Reduce alcohol – dehydrates skin and body</li>
+              <li>Cut back on caffeine – can disrupt sleep patterns</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="healora-card" style="border-left:5px solid var(--gold)">
+            <h5>🍱 Sample Glow-Boosting Meal Plan</h5>
+            <div class="row g-3 mt-1">
+              <div class="col-md-3">
+                <strong style="color:var(--green-mid)">🌅 Breakfast</strong>
+                <p style="font-size:0.85rem;color:var(--text-mid);margin-top:0.3rem">Oats with berries, chia seeds and almond milk + green tea</p>
+              </div>
+              <div class="col-md-3">
+                <strong style="color:var(--green-mid)">🌞 Lunch</strong>
+                <p style="font-size:0.85rem;color:var(--text-mid);margin-top:0.3rem">Quinoa salad with roasted veggies, chickpeas and lemon tahini dressing</p>
+              </div>
+              <div class="col-md-3">
+                <strong style="color:var(--green-mid)">🌿 Snack</strong>
+                <p style="font-size:0.85rem;color:var(--text-mid);margin-top:0.3rem">Apple with almond butter or a handful of mixed nuts and seeds</p>
+              </div>
+              <div class="col-md-3">
+                <strong style="color:var(--green-mid)">🌙 Dinner</strong>
+                <p style="font-size:0.85rem;color:var(--text-mid);margin-top:0.3rem">Grilled salmon with sweet potato and steamed broccoli</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skincare Tips -->
+    <div id="tab-skincare" style="display:none">
+      <h3 class="text-center mb-4">🌸 Skincare Routine Tips</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>🌅 Morning Routine (AM)</h5>
+            <ul>
+              <li><strong>1. Cleanse</strong> – gentle cleanser suited to your skin type</li>
+              <li><strong>2. Tone</strong> – alcohol-free toner to balance skin pH</li>
+              <li><strong>3. Serum</strong> – vitamin C for brightening & protection</li>
+              <li><strong>4. Moisturise</strong> – lightweight hydrating moisturiser</li>
+              <li><strong>5. SPF</strong> – minimum SPF 30, every single day</li>
+            </ul>
+          </div>
+          <div class="tip-category mt-3">
+            <h5>🌙 Evening Routine (PM)</h5>
+            <ul>
+              <li><strong>1. Double cleanse</strong> – oil cleanser then gentle foaming wash</li>
+              <li><strong>2. Exfoliate</strong> – AHA/BHA 2–3x per week only</li>
+              <li><strong>3. Tone</strong> – hydrating/soothing toner</li>
+              <li><strong>4. Treatment</strong> – retinol, niacinamide or hyaluronic acid</li>
+              <li><strong>5. Moisturise</strong> – richer night cream or face oil</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>🧴 Hero Skincare Ingredients</h5>
+            <ul>
+              <li><strong>Hyaluronic Acid</strong> – intense hydration for all skin types</li>
+              <li><strong>Niacinamide</strong> – pore minimising, brightening, oil control</li>
+              <li><strong>Retinol</strong> – anti-ageing, cell turnover (use at night)</li>
+              <li><strong>Vitamin C</strong> – brightens, evens skin tone, boosts collagen</li>
+              <li><strong>Salicylic Acid</strong> – unclogs pores, treats acne (oily/combo)</li>
+              <li><strong>Ceramides</strong> – repairs skin barrier (dry/sensitive)</li>
+              <li><strong>SPF</strong> – the single most anti-ageing product you can use</li>
+            </ul>
+          </div>
+          <div class="tip-category mt-3">
+            <h5>⚠️ Common Skincare Mistakes</h5>
+            <ul>
+              <li>Skipping SPF on cloudy days or indoors</li>
+              <li>Over-exfoliating (damages skin barrier)</li>
+              <li>Using too many active ingredients at once</li>
+              <li>Not patch-testing new products</li>
+              <li>Sleeping with makeup on</li>
+              <li>Using dirty makeup brushes/pillowcases</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fitness Tips -->
+    <div id="tab-fitness" style="display:none">
+      <h3 class="text-center mb-4">🏋️ Fitness & Exercise Tips</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>🏃 Cardio for Skin Health</h5>
+            <ul>
+              <li>Aim for 150 min of moderate cardio per week (WHO guideline)</li>
+              <li>Cardio increases circulation → delivers oxygen to skin cells</li>
+              <li>Sweating helps flush toxins from pores (cleanse after!)</li>
+              <li>Walking 6,000–10,000 steps daily is excellent for metabolism</li>
+              <li>Try brisk walking, swimming, cycling or dancing</li>
+            </ul>
+          </div>
+          <div class="tip-category mt-3">
+            <h5>💪 Strength Training</h5>
+            <ul>
+              <li>Train 2–3 times per week for muscle health</li>
+              <li>Builds lean muscle that boosts metabolism</li>
+              <li>Improves insulin sensitivity → better blood sugar = clearer skin</li>
+              <li>Bodyweight exercises are excellent: squats, push-ups, planks</li>
+              <li>Rest days are as important as training days</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>🧘 Yoga & Flexibility</h5>
+            <ul>
+              <li>Yoga reduces cortisol (stress hormone) that causes breakouts</li>
+              <li>Inversions (downward dog) boost facial circulation</li>
+              <li>Gentle stretching improves lymphatic drainage</li>
+              <li>Even 10 minutes of yoga can reduce inflammation</li>
+              <li>Great for sleep quality when practised before bed</li>
+            </ul>
+          </div>
+          <div class="tip-category mt-3">
+            <h5>📅 Weekly Workout Plan</h5>
+            <ul>
+              <li><strong>Mon/Thu</strong> – Strength training (30–40 min)</li>
+              <li><strong>Tue/Fri</strong> – Cardio (walk, run, cycle – 30 min)</li>
+              <li><strong>Wed</strong> – Yoga or Pilates (30 min)</li>
+              <li><strong>Sat</strong> – Active rest: nature walk or swim</li>
+              <li><strong>Sun</strong> – Full rest and recovery day</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stress & Sleep Tips -->
+    <div id="tab-stress" style="display:none">
+      <h3 class="text-center mb-4">🧘 Stress Management & Sleep</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>😴 Sleep Hygiene for Glowing Skin</h5>
+            <ul>
+              <li>Aim for 7–9 hours of quality sleep every night</li>
+              <li>Skin regenerates and repairs itself during deep sleep</li>
+              <li>HGH (growth hormone) peaks at night – supports collagen production</li>
+              <li>Stick to a consistent sleep and wake time (even weekends)</li>
+              <li>Avoid screens 1 hour before bed (blue light disrupts melatonin)</li>
+              <li>Keep your room cool, dark and quiet</li>
+              <li>Use a silk pillowcase to reduce skin friction and hair breakage</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>🧠 Stress & Your Skin</h5>
+            <ul>
+              <li>Chronic stress elevates cortisol → triggers acne and inflammation</li>
+              <li>Stress impairs skin barrier function → sensitivity increases</li>
+              <li>Stress can cause eczema, psoriasis and rosacea flare-ups</li>
+              <li>Practice 5 minutes of deep breathing daily (4-7-8 technique)</li>
+              <li>Journaling releases emotional stress and improves sleep</li>
+              <li>Social connection is a powerful stress buffer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>🌿 Natural Stress Relievers</h5>
+            <ul>
+              <li>Ashwagandha – adaptogen that reduces cortisol</li>
+              <li>Lavender aromatherapy – proven to reduce anxiety</li>
+              <li>Chamomile tea before bed – natural sedative properties</li>
+              <li>Magnesium-rich foods – dark chocolate, spinach, pumpkin seeds</li>
+              <li>Time in nature (even 20 min) measurably lowers cortisol</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tip-category">
+            <h5>🌙 Evening Wind-Down Ritual</h5>
+            <ul>
+              <li>7 PM – Eat your last meal, avoid heavy food after</li>
+              <li>8 PM – Gentle movement or stretching</li>
+              <li>9 PM – Warm bath/shower (signals body to cool = sleep cue)</li>
+              <li>9:30 PM – Evening skincare routine</li>
+              <li>10 PM – Read, journal or meditate (no screens)</li>
+              <li>10:30 PM – Lights out for 8 hours</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Always-visible Quote -->
+    <div class="quote-box mt-5">
+      <p class="quote-text" id="quoteText">Loading…</p>
+      <p class="quote-author" id="quoteAuthor"></p>
+      <button class="btn-healora-outline mt-3" id="refreshQuote" style="color:#fff;border-color:rgba(255,255,255,0.5);font-size:0.85rem;padding:0.4rem 1.1rem">🔄 New Quote</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Toast -->
+<div class="healora-toast" id="healToast">
+  <span class="toast-emoji">🌿</span><span class="toast-msg"></span>
+</div>
+
+<!-- Footer -->
+<footer class="healora-footer">
+  <div class="container">
+    <p>🌿 <strong style="color:#fff">Healora</strong> – Health & Natural Glow Tracker &nbsp;|&nbsp; Made with 💚</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="nav.js"></script>
+<script>document.addEventListener("DOMContentLoaded", applyTheme);</script>
+<script>
+  function switchTab(tab, btn) {
+    // Hide all
+    ['nutrition','skincare','fitness','stress'].forEach(t => {
+      document.getElementById('tab-' + t).style.display = 'none';
+    });
+    // Show selected
+    document.getElementById('tab-' + tab).style.display = 'block';
+    // Update button styles
+    document.querySelectorAll('#tipsTabs .nav-link').forEach(b => {
+      b.style.background = 'transparent';
+      b.style.color = 'var(--text-mid)';
+      b.style.border = '1.5px solid var(--green-pale)';
+    });
+    btn.style.background = 'var(--green-deep)';
+    btn.style.color = '#fff';
+    btn.style.border = 'none';
+  }
+</script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const av=localStorage.getItem("healora_avatar");
+  if(av){const img=document.getElementById("navAvatarImg");if(img)img.src=av;}
+});
+</script>
+</body>
+</html>

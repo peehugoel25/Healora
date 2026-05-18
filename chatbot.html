@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Wellness Chatbot – Healora</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .chat-wrap{max-width:800px;margin:0 auto;}
+    .chat-window{background:var(--white);border:1.5px solid var(--green-pale);border-radius:var(--radius);height:460px;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:.85rem;box-shadow:var(--shadow-card);}
+    .chat-window::-webkit-scrollbar{width:5px;} .chat-window::-webkit-scrollbar-thumb{background:var(--green-pale);border-radius:3px;}
+    .msg{display:flex;gap:.65rem;max-width:88%;animation:fadeSlide .25s ease;}
+    .msg.user{align-self:flex-end;flex-direction:row-reverse;}
+    .msg-bubble{padding:.7rem 1.05rem;border-radius:18px;font-size:.9rem;line-height:1.55;word-wrap:break-word;}
+    .msg.bot .msg-bubble{background:var(--green-mist);border-bottom-left-radius:4px;color:var(--text-dark);}
+    .msg.user .msg-bubble{background:var(--green-deep);color:#fff;border-bottom-right-radius:4px;}
+    .msg-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:var(--green-mist);overflow:hidden;}
+    .msg.user .msg-avatar{background:var(--green-pale);}
+    .typing-dots span{display:inline-block;width:7px;height:7px;background:var(--green-mid);border-radius:50%;margin:0 2px;animation:bounce 1.2s infinite;}
+    .typing-dots span:nth-child(2){animation-delay:.2s;} .typing-dots span:nth-child(3){animation-delay:.4s;}
+    @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+    @keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .quick-btn{background:var(--green-mist);border:1.5px solid var(--green-pale);color:var(--green-deep);border-radius:50px;padding:.3rem .85rem;font-size:.82rem;cursor:pointer;transition:var(--transition);font-weight:500;}
+    .quick-btn:hover{background:var(--green-light);color:#fff;border-color:var(--green-light);}
+    .chat-input{flex:1;border:1.5px solid var(--green-pale);border-radius:50px;padding:.7rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:var(--transition);background:var(--white);color:var(--text-dark);}
+    .chat-input:focus{border-color:var(--green-light);box-shadow:0 0 0 3px rgba(76,175,125,.15);}
+    .send-btn{width:44px;height:44px;border-radius:50%;background:var(--green-deep);border:none;color:#fff;font-size:1.1rem;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .send-btn:hover{background:var(--green-mid);transform:scale(1.08);}
+    .api-box{background:var(--green-mist);border-radius:var(--radius-sm);padding:1rem;margin-top:.75rem;}
+    .api-status{display:inline-block;padding:.2rem .65rem;border-radius:50px;font-size:.75rem;font-weight:600;}
+    .api-status.on{background:#d4edda;color:#1a4731;} .api-status.off{background:#fff3cd;color:#856404;}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg healora-nav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">Healora<span class="brand-dot">.</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1 align-items-center flex-wrap">
+        <li class="nav-item"><a class="nav-link" href="index.html">🏠 Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="habits.html">📊 Habits</a></li>
+        <li class="nav-item"><a class="nav-link" href="analyzer.html">🔬 Skin</a></li>
+        <li class="nav-item"><a class="nav-link" href="challenges.html">🎯 Challenges</a></li>
+        <li class="nav-item"><a class="nav-link" href="tips.html">💡 Tips</a></li>
+        <li class="nav-item"><a class="nav-link" href="journal.html">📔 Journal</a></li>
+        <li class="nav-item"><a class="nav-link active" href="chatbot.html">🤖 Chat</a></li>
+        <li class="nav-item"><a class="nav-link" href="wellness.html">🍃 Wellness</a></li>
+        <li class="nav-item ms-1"><a href="profile.html"><img id="navAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%234caf7d'/%3E%3Ctext x='20' y='27' font-size='18' text-anchor='middle' fill='white'%3E👤%3C/text%3E%3C/svg%3E" class="nav-avatar" alt="Profile"></a></li>
+        <li class="nav-item ms-1"><button class="nav-icon-btn" id="settingsBtn" title="Settings">⚙️</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-section hero-chat" style="padding:3rem 0 2.5rem">
+  <div class="container">
+    <span class="hero-badge">🤖 AI Wellness Assistant</span>
+    <h1>Healora Chatbot</h1>
+    <p class="lead">Ask me anything about skincare, nutrition, fitness or wellness 🌿</p>
+  </div>
+</section>
+
+<section class="section-gap">
+<div class="container">
+<div class="chat-wrap">
+
+  <!-- API Status bar -->
+  <div class="d-flex align-items-center gap-2 mb-3" style="font-size:.83rem;color:var(--text-light)">
+    <span>Mode:</span>
+    <span class="api-status" id="apiStatusBadge">⚡ Smart Responses</span>
+    <span id="apiStatusText">Predefined knowledge base active</span>
+  </div>
+
+  <!-- Chat Window -->
+  <div class="chat-window" id="chatWindow"></div>
+
+  <!-- Quick Questions -->
+  <div class="d-flex flex-wrap gap-2 mt-3" id="quickBtns">
+    <button class="quick-btn" onclick="sendQ('Skincare tips for glowing skin')">🌸 Skincare tips</button>
+    <button class="quick-btn" onclick="sendQ('How much water should I drink daily?')">💧 Hydration advice</button>
+    <button class="quick-btn" onclick="sendQ('Best exercises for beginners')">🏃 Exercise tips</button>
+    <button class="quick-btn" onclick="sendQ('How to improve sleep quality?')">😴 Sleep advice</button>
+    <button class="quick-btn" onclick="sendQ('What is a glow score?')">✨ Glow Score</button>
+    <button class="quick-btn" onclick="sendQ('Stress management techniques')">🧘 Stress relief</button>
+    <button class="quick-btn" onclick="sendQ('Healthy diet for skin glow')">🥗 Healthy eating</button>
+    <button class="quick-btn" onclick="sendQ('How to build good wellness habits?')">🌿 Wellness habits</button>
+    <button class="quick-btn" onclick="sendQ('Tips for oily skin')">💧 Oily skin</button>
+    <button class="quick-btn" onclick="sendQ('How to get rid of acne?')">🔴 Acne help</button>
+    <button class="quick-btn" onclick="sendQ('What foods boost skin health?')">🍓 Skin foods</button>
+    <button class="quick-btn" onclick="sendQ('Morning wellness routine')">☀️ Morning routine</button>
+  </div>
+
+  <!-- Input -->
+  <div class="d-flex gap-2 mt-3">
+    <input type="text" id="chatInput" class="chat-input" placeholder="Ask me a wellness question…" maxlength="400" onkeypress="if(event.key==='Enter')sendMessage()">
+    <button class="send-btn" onclick="sendMessage()" title="Send">➤</button>
+  </div>
+  <p style="font-size:.75rem;color:var(--text-light);text-align:center;margin-top:.4rem">
+    💡 Healora uses a smart knowledge base. Connect Gemini API below for real AI responses.
+  </p>
+
+  <!-- Gemini API Setup -->
+  <details id="apiDetails">
+    <summary style="font-size:.85rem;color:var(--text-mid);cursor:pointer;font-weight:600;margin-top:.75rem">⚙️ Connect Gemini AI API</summary>
+    <div class="api-box mt-2">
+      <p style="font-size:.82rem;color:var(--text-mid);margin-bottom:.75rem">
+        Connect Google Gemini for real AI responses. Get a free key at
+        <a href="https://makersuite.google.com/app/apikey" target="_blank" style="color:var(--green-mid)">Google AI Studio →</a>
+      </p>
+      <div class="d-flex gap-2">
+        <input type="password" id="geminiKey" class="chat-input" style="border-radius:10px;padding:.55rem 1rem"
+          placeholder="Paste Gemini API key (AIza…)" value="">
+        <button class="btn-healora" onclick="saveGeminiKey()" style="padding:.55rem 1.1rem;font-size:.85rem">Save</button>
+        <button class="btn-healora-outline" onclick="clearGeminiKey()" style="padding:.55rem .9rem;font-size:.85rem">Clear</button>
+      </div>
+      <p style="font-size:.73rem;color:var(--text-light);margin-top:.4rem">🔒 Key stored locally only. Never sent to our servers.</p>
+    </div>
+  </details>
+
+</div>
+</div>
+</section>
+
+<div class="healora-toast" id="healToast"><span class="toast-emoji">🌿</span><span class="toast-msg"></span></div>
+<footer class="healora-footer"><div class="container"><p>🌿 <strong>Healora</strong> – Made with 💚</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="nav.js"></script>
+<script>
+/* ═══════════════════════════════════
+   HEALORA CHATBOT – Full Logic
+   ═══════════════════════════════════ */
+
+// ── Knowledge Base ──────────────────────────────────────────────────────
+const KB = [
+  {
+    keys:['skincare','skin care','glowing skin','skin tip','skin routine','glow skin'],
+    res:`🌸 <strong>Skincare Tips for Glowing Skin:</strong><br><br>
+• <strong>Cleanse twice daily</strong> — AM with gentle cleanser, PM with double cleanse<br>
+• <strong>Vitamin C serum</strong> every morning — brightens and protects<br>
+• <strong>SPF 30+ sunscreen</strong> every single morning without exception<br>
+• <strong>Moisturise</strong> based on your skin type (gel for oily, cream for dry)<br>
+• <strong>Exfoliate</strong> gently 2×/week — AHA for dry, BHA for oily<br>
+• <strong>Niacinamide</strong> serum — balances oil, shrinks pores, evens tone<br>
+• <strong>Hydration from within</strong> — drink 8+ glasses of water daily<br><br>
+Consistency over everything. 28 days for visible skin change! ✨`
+  },
+  {
+    keys:['water','hydration','drink','glasses','dehydrated','thirsty'],
+    res:`💧 <strong>Daily Hydration Guide:</strong><br><br>
+• Adults need <strong>8–10 glasses (2–2.5 litres)</strong> of water daily<br>
+• Start morning with a <strong>warm glass of lemon water</strong> to kick-start metabolism<br>
+• Drink <strong>before you feel thirsty</strong> — thirst means you're already mildly dehydrated<br>
+• Signs of dehydration: dull skin, headache, fatigue, dark urine<br>
+• <strong>Herbal teas</strong> count toward your intake!<br>
+• Eat water-rich foods: <strong>cucumber, watermelon, celery, strawberries</strong><br>
+• Tip: Keep a water bottle visible as a constant reminder 💧<br><br>
+Proper hydration = plumper skin, better focus, more energy!`
+  },
+  {
+    keys:['exercise','workout','fitness','gym','training','cardio','move','steps','walk'],
+    res:`🏃 <strong>Exercise & Fitness Tips:</strong><br><br>
+• Aim for <strong>150 min of moderate cardio</strong>/week (WHO guideline)<br>
+• <strong>Beginners:</strong> Start with 20-min brisk walks daily — simple and effective<br>
+• <strong>Strength training</strong> 2–3×/week boosts metabolism and skin health<br>
+• Exercise increases circulation → <strong>oxygen-rich blood = glowing skin!</strong><br>
+• <strong>6,000–10,000 steps</strong> daily is excellent for overall health<br>
+• Yoga reduces cortisol (stress hormone) that causes breakouts<br>
+• Always warm up 5 min and cool down after<br><br>
+Even 20 minutes daily makes a massive difference! 💪`
+  },
+  {
+    keys:['sleep','rest','insomnia','tired','fatigue','sleeping','sleep quality'],
+    res:`😴 <strong>Sleep Quality Tips:</strong><br><br>
+• Aim for <strong>7–9 hours</strong> of quality sleep every night<br>
+• <strong>Consistent schedule</strong> — same wake/sleep time daily, even weekends<br>
+• <strong>No screens 1 hour before bed</strong> — blue light disrupts melatonin<br>
+• Keep room <strong>cool (18–20°C), dark and quiet</strong><br>
+• Try <strong>chamomile tea or magnesium glycinate</strong> before bed<br>
+• Skin <strong>repairs and rebuilds collagen during deep sleep</strong> 🌙<br>
+• Poor sleep = puffy eyes, dull skin, stress hormones, weight gain<br><br>
+Sleep is the most powerful free beauty treatment in the world!`
+  },
+  {
+    keys:['glow score','glow','score','points','healora score'],
+    res:`✨ <strong>About Your Healora Glow Score:</strong><br><br>
+Your Glow Score is calculated from 4 daily habits:<br><br>
+• 💧 <strong>Water ≥ 8 glasses</strong> → +25 points<br>
+• 😴 <strong>Sleep ≥ 7 hours</strong> → +25 points<br>
+• 🏃 <strong>Exercise ≥ 20 minutes</strong> → +25 points<br>
+• 👟 <strong>Steps ≥ 6,000</strong> → +25 points<br><br>
+<strong>Score 100</strong> = Perfect Glow Day! 🌟<br>
+Track your habits daily in the Habits page to build your score and streak!`
+  },
+  {
+    keys:['stress','anxiety','relax','calm','mental','meditation','cortisol'],
+    res:`🧘 <strong>Stress Management Tips:</strong><br><br>
+• Practice <strong>4-7-8 breathing</strong>: inhale 4s, hold 7s, exhale 8s<br>
+• <strong>10 min daily meditation</strong> reduces cortisol measurably<br>
+• <strong>Journal daily</strong> — writing releases emotional pressure<br>
+• Spend <strong>20 min in nature</strong> — proven to lower cortisol<br>
+• <strong>Move your body</strong> — exercise is nature's anti-anxiety medication<br>
+• Limit social media — it spikes anxiety and affects sleep<br>
+• Chronic stress = breakouts, hair loss, poor sleep, weight gain<br><br>
+Try the Breathing Session in our Wellness tab! 🌿`
+  },
+  {
+    keys:['diet','food','eat','nutrition','meal','healthy eating'],
+    res:`🥗 <strong>Skin-Boosting Nutrition Tips:</strong><br><br>
+• <strong>Omega-3s</strong> (salmon, walnuts, flaxseed) — reduce inflammation<br>
+• <strong>Vitamin C</strong> (citrus, bell peppers) — boosts collagen production<br>
+• <strong>Zinc</strong> (pumpkin seeds, lentils) — controls acne and oil<br>
+• <strong>Biotin</strong> (eggs, sweet potato) — strengthens hair and nails<br>
+• <strong>Antioxidants</strong> (berries, green tea) — fight skin damage<br>
+• Limit <strong>sugar and processed food</strong> — major cause of inflammation<br>
+• Eat the <strong>rainbow</strong> — different coloured veggies = different nutrients<br><br>
+Your skin is literally built from what you eat. Choose wisely! 🌈`
+  },
+  {
+    keys:['oily skin','oily','shiny','pores','sebum'],
+    res:`💧 <strong>Oily Skin Care Guide:</strong><br><br>
+• <strong>Gel or foaming cleanser</strong> with salicylic acid (2×/day)<br>
+• <strong>BHA toner</strong> (salicylic acid) to unclog and minimize pores<br>
+• <strong>Niacinamide serum</strong> (10%) — best ingredient for oil control<br>
+• <strong>Oil-free, non-comedogenic moisturiser</strong> — yes, oily skin needs moisture!<br>
+• <strong>Clay mask</strong> 1–2×/week to deep-clean pores<br>
+• <strong>Non-comedogenic SPF 50</strong> — gel formula works best<br>
+• Avoid heavy creams, coconut oil, or occlusive products<br><br>
+Skipping moisturiser actually makes oily skin worse! 🌿`
+  },
+  {
+    keys:['dry skin','dry','flaky','tight','dehydrated skin'],
+    res:`🏜️ <strong>Dry Skin Care Guide:</strong><br><br>
+• <strong>Cream or milk cleanser</strong> — no sulfates or foaming agents<br>
+• <strong>Hyaluronic acid serum</strong> on damp skin — locks in moisture<br>
+• <strong>Ceramide-based moisturiser</strong> — repairs skin barrier<br>
+• <strong>Facial oil</strong> at night (rosehip, argan or squalane)<br>
+• <strong>Avoid hot water</strong> when washing — use lukewarm<br>
+• <strong>Humidifier</strong> while sleeping helps enormously<br>
+• Drink <strong>10+ glasses of water</strong> daily<br><br>
+Your skin barrier needs rebuilding — ceramides are your best friend! 🌸`
+  },
+  {
+    keys:['acne','pimple','breakout','zit','spots','blemish'],
+    res:`🔴 <strong>Acne & Breakout Help:</strong><br><br>
+• <strong>Never pop pimples</strong> — spreads bacteria and causes scarring<br>
+• Use <strong>salicylic acid cleanser</strong> to unclog pores daily<br>
+• Apply <strong>benzoyl peroxide (2.5%)</strong> as spot treatment at night<br>
+• <strong>Niacinamide serum</strong> calms inflammation<br>
+• Change <strong>pillowcase every 2–3 days</strong> — huge hidden cause!<br>
+• Reduce <strong>sugar and dairy</strong> intake (hormonal link to acne)<br>
+• <strong>Don't over-cleanse</strong> — strips barrier, causes rebound breakouts<br>
+• See a dermatologist if acne is persistent or cystic<br><br>
+Be patient — skin takes 28 days to renew! 🌿`
+  },
+  {
+    keys:['sensitive skin','sensitive','redness','reactive','irritated'],
+    res:`🌿 <strong>Sensitive Skin Care Guide:</strong><br><br>
+• Use <strong>fragrance-free, hypoallergenic</strong> products only<br>
+• <strong>Patch test</strong> every new product for 48 hours<br>
+• Calming ingredients: <strong>Centella Asiatica, aloe vera, ceramides</strong><br>
+• <strong>Mineral SPF</strong> (zinc oxide) — no chemical filters that irritate<br>
+• Keep routine <strong>minimal</strong> — fewer products = fewer reactions<br>
+• Avoid: fragrances, essential oils, alcohol, physical scrubs<br>
+• <strong>Azelaic acid</strong> — gentle treatment for redness and sensitivity<br><br>
+Less is more with sensitive skin. Simplify your routine! 🌸`
+  },
+  {
+    keys:['morning routine','morning','wake up','start day'],
+    res:`☀️ <strong>Morning Wellness Routine:</strong><br><br>
+• 🌅 Wake up at a <strong>consistent time</strong> — sets your circadian rhythm<br>
+• 💧 Drink a <strong>glass of warm water</strong> first thing<br>
+• 🧘 5–10 min <strong>stretching or meditation</strong> to set a calm tone<br>
+• 🌿 <strong>Morning skincare</strong>: cleanse → vitamin C → moisturise → SPF<br>
+• 🥗 <strong>Nutritious breakfast</strong>: protein + healthy fats + complex carbs<br>
+• 📔 <strong>Journal or set intentions</strong> for the day<br>
+• 🚶 Even a <strong>10-min morning walk</strong> energises body and mind<br><br>
+A powerful morning routine transforms your entire day! ✨`
+  },
+  {
+    keys:['spf','sunscreen','sun','uv','sun protection'],
+    res:`☀️ <strong>Sunscreen & UV Protection:</strong><br><br>
+• Apply <strong>SPF 30+ every morning</strong> — even cloudy days, even indoors<br>
+• UV rays <strong>penetrate windows</strong> and cause cumulative ageing<br>
+• Reapply every <strong>2 hours when outdoors</strong><br>
+• <strong>Mineral SPF</strong> (zinc/titanium) = best for sensitive skin<br>
+• <strong>Chemical SPF</strong> (oxybenzone, avobenzone) = more cosmetically elegant<br>
+• Sunscreen is <strong>the #1 anti-ageing product</strong> — nothing else compares<br>
+• 80% of skin ageing comes from UV exposure<br><br>
+No routine is complete without SPF! 🌿`
+  },
+  {
+    keys:['habit','consistency','streak','routine','build habit'],
+    res:`🌿 <strong>Building Lasting Wellness Habits:</strong><br><br>
+• Start with <strong>1 tiny habit</strong> — not 10 at once<br>
+• <strong>Habit stack</strong>: attach new habit to an existing one<br>
+• Track daily in Healora's <strong>Habit Tracker</strong> for streaks<br>
+• It takes <strong>21–66 days</strong> to form a habit — be patient<br>
+• <strong>Missing one day is fine</strong> — missing two is the real danger<br>
+• Celebrate <strong>small wins</strong> — dopamine fuels motivation<br>
+• A <strong>7-day streak</strong> earns the Wellness Warrior badge! 🌟<br><br>
+Consistency always beats intensity. Every day counts! 🔥`
+  },
+  {
+    keys:['bmi','weight','overweight','underweight','obese','body mass'],
+    res:`⚖️ <strong>BMI & Weight Management:</strong><br><br>
+• <strong>BMI Formula:</strong> weight (kg) ÷ height² (m²)<br>
+• Under 18.5 = Underweight → focus on protein & strength training<br>
+• 18.5–24.9 = Healthy ✅ → maintain your routine!<br>
+• 25–29.9 = Overweight → increase cardio, manage portions<br>
+• 30+ = Obese → consult a healthcare professional<br><br>
+Use the <strong>BMI Calculator in your Profile</strong> for personalised recommendations!<br><br>
+Remember: BMI is one indicator, not a complete health picture. 🌿`
+  },
+  {
+    keys:['hello','hi','hey','good morning','good evening','hola','namaste','hey there'],
+    res:`👋 <strong>Hello! I'm your Healora Wellness Assistant.</strong><br><br>
+I can help you with:<br>
+🌸 Skincare tips &amp; routines<br>
+💧 Hydration advice<br>
+🏃 Exercise suggestions<br>
+😴 Sleep improvement<br>
+🥗 Nutrition guidance<br>
+🧘 Stress management<br>
+✨ Glow Score &amp; habits<br><br>
+What would you like to know today? 🌿`
+  },
+];
+
+function findResponse(msg){
+  const lower = msg.toLowerCase().trim();
+  for(const item of KB){
+    if(item.keys.some(k=>lower.includes(k))) return item.res;
+  }
+  return `🤔 I don't have a specific answer for that, but here are some things I can help with:<br><br>
+💧 "How much water should I drink?" &nbsp;|&nbsp; 🌸 "Skincare tips for oily skin"<br>
+🏃 "Best exercises for beginners" &nbsp;|&nbsp; 😴 "How to improve sleep"<br>
+🥗 "Healthy diet for glowing skin" &nbsp;|&nbsp; 🧘 "Stress management techniques"<br><br>
+Or tap one of the quick questions above! 🌿`;
+}
+
+/* ── Gemini API ──────────────────────────────────────────────────────── */
+async function callGemini(apiKey, userMsg){
+  const MODELS = ['gemini-2.0-flash','gemini-2.0-flash-lite','gemini-1.5-flash-latest','gemini-1.5-flash'];
+  const SYSTEM = `You are Healora, a friendly wellness and skincare AI assistant. You specialize in skincare routines, hydration advice, nutrition, exercise, sleep, stress management and overall wellness. Keep responses helpful, warm, practical and concise (under 200 words). Use bullet points for lists. Add relevant emojis. Never refuse wellness questions.`;
+  let lastErr = null;
+  for(const model of MODELS){
+    try{
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      const body = {
+        system_instruction:{ parts:[{ text: SYSTEM }] },
+        contents:[{ role:'user', parts:[{ text: userMsg }] }],
+        generationConfig:{ maxOutputTokens:500, temperature:0.7 }
+      };
+      const res = await fetch(url,{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
+      if(!res.ok){
+        const err = await res.json();
+        const msg = err.error?.message || 'API error '+res.status;
+        if(res.status===400 || res.status===403 || msg.includes('API_KEY')) throw new Error('API_KEY_INVALID: '+msg);
+        lastErr = new Error(msg); continue;
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if(text){
+        return text
+          .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g,'<em>$1</em>')
+          .replace(/^#{1,3}\s(.+)/gm,'<strong>$1</strong>')
+          .replace(/\n\n/g,'<br><br>')
+          .replace(/\n/g,'<br>');
+      }
+    }catch(e){
+      if(e.message.includes('API_KEY')) throw e;
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('All models failed');
+}
+
+/* ── UI Helpers ──────────────────────────────────────────────────────── */
+let userAvatar = null;
+
+function appendMsg(html, sender){
+  const win  = document.getElementById('chatWindow');
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + sender;
+
+  let avatarContent;
+  if(sender==='user'){
+    const av = localStorage.getItem('healora_avatar');
+    avatarContent = av ? `<img src="${av}" style="width:36px;height:36px;border-radius:50%;object-fit:cover">` : '👤';
+  } else {
+    avatarContent = '🌿';
+  }
+
+  wrap.innerHTML = `
+    <div class="msg-avatar">${avatarContent}</div>
+    <div class="msg-bubble">${html}</div>`;
+  win.appendChild(wrap);
+  win.scrollTop = win.scrollHeight;
+}
+
+function showTyping(){
+  const win = document.getElementById('chatWindow');
+  const div = document.createElement('div');
+  div.className='msg bot'; div.id='typingInd';
+  div.innerHTML=`<div class="msg-avatar">🌿</div>
+    <div class="msg-bubble" style="padding:.75rem 1rem">
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+    </div>`;
+  win.appendChild(div); win.scrollTop=win.scrollHeight;
+}
+
+function removeTyping(){ const el=document.getElementById('typingInd'); if(el) el.remove(); }
+
+function setApiStatus(geminiActive){
+  const badge = document.getElementById('apiStatusBadge');
+  const text  = document.getElementById('apiStatusText');
+  if(geminiActive){
+    badge.className='api-status on'; badge.textContent='✅ Gemini AI Active';
+    text.textContent='Real AI responses powered by Google Gemini';
+  } else {
+    badge.className='api-status off'; badge.textContent='⚡ Smart Responses';
+    text.textContent='Predefined knowledge base active';
+  }
+}
+
+/* ── Send Message ────────────────────────────────────────────────────── */
+async function sendMessage(){
+  const input = document.getElementById('chatInput');
+  const msg   = input.value.trim();
+  if(!msg) return;
+  input.value = '';
+  appendMsg(msg, 'user');
+  showTyping();
+
+  const apiKey = localStorage.getItem('healora_gemini_key');
+  let reply    = null;
+
+  if(apiKey){
+    try{
+      reply = await callGemini(apiKey, msg);
+      // markdown already converted inside callGemini — no double processing
+    }catch(err){
+      console.warn('Gemini error:',err.message);
+      if(err.message.includes('API_KEY_INVALID')){
+        showToast('❌ Invalid API key. Check your key in the settings below.',5000);
+        localStorage.removeItem('healora_gemini_key');
+        setApiStatus(false);
+      } else {
+        showToast('⚠️ Gemini error: '+err.message.slice(0,80),5000);
+      }
+    }
+  }
+
+  if(!reply){
+    await new Promise(r=>setTimeout(r, 600+Math.random()*500));
+    reply = findResponse(msg);
+  }
+
+  removeTyping();
+  appendMsg(reply, 'bot');
+}
+
+function sendQ(msg){
+  document.getElementById('chatInput').value = msg;
+  sendMessage();
+}
+
+/* ── API Key Management ─────────────────────────────────────────────── */
+function saveGeminiKey(){
+  const key = document.getElementById('geminiKey').value.trim();
+  if(!key){ showToast('⚠️ Please enter an API key'); return; }
+  if(!key.startsWith('AIza')){ showToast('⚠️ Gemini keys start with "AIza…"'); return; }
+  localStorage.setItem('healora_gemini_key', key);
+  setApiStatus(true);
+  document.getElementById('geminiKey').value='';
+  document.getElementById('apiDetails').removeAttribute('open');
+  showToast('✅ Gemini API connected! AI responses enabled.');
+  appendMsg('🤖 <strong>Gemini AI connected!</strong> I now have advanced AI capabilities. Ask me anything about wellness! 🌿', 'bot');
+}
+
+function clearGeminiKey(){
+  localStorage.removeItem('healora_gemini_key');
+  document.getElementById('geminiKey').value='';
+  setApiStatus(false);
+  showToast('🔄 API key removed. Using smart responses.');
+}
+
+/* ── Profile-aware greeting ─────────────────────────────────────────── */
+function startChat(){
+  const p    = JSON.parse(localStorage.getItem('healora_profile')||'{}');
+  const name = p.name || 'friend';
+  const has  = !!localStorage.getItem('healora_gemini_key');
+  setApiStatus(has);
+
+  appendMsg(`Hello, <strong>${name}</strong>! 👋 I'm your <strong>Healora Wellness Assistant</strong>.<br><br>
+I can help you with <strong>skincare tips</strong>, <strong>hydration advice</strong>, <strong>exercise suggestions</strong>, <strong>sleep guidance</strong>, and much more!<br><br>
+${has ? '🤖 <em>Gemini AI is connected — I can answer any wellness question!</em>' : '💡 <em>Tip: Connect Gemini API below for unlimited AI responses.</em>'}<br><br>
+What would you like to know today? 🌸`, 'bot');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  startChat();
+  const av=localStorage.getItem('healora_avatar');
+  if(av){ const img=document.getElementById('navAvatarImg'); if(img) img.src=av; }
+});
+</script>
+</body>
+</html>

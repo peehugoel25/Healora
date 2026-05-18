@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Profile – Healora</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .avatar-wrap{position:relative;width:100px;height:100px;margin:0 auto 1rem;cursor:pointer;}
+    .avatar-wrap img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid var(--green-pale);box-shadow:0 4px 20px rgba(26,71,49,.18);}
+    .avatar-overlay{position:absolute;inset:0;border-radius:50%;background:rgba(26,71,49,.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:var(--transition);color:#fff;font-size:1.2rem;}
+    .avatar-wrap:hover .avatar-overlay{opacity:1;}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg healora-nav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">Healora<span class="brand-dot">.</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1 align-items-center flex-wrap">
+        <li class="nav-item"><a class="nav-link" href="index.html">🏠 Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="habits.html">📊 Habits</a></li>
+        <li class="nav-item"><a class="nav-link" href="analyzer.html">🔬 Skin</a></li>
+        <li class="nav-item"><a class="nav-link" href="challenges.html">🎯 Challenges</a></li>
+        <li class="nav-item"><a class="nav-link" href="tips.html">💡 Tips</a></li>
+        <li class="nav-item"><a class="nav-link" href="journal.html">📔 Journal</a></li>
+        <li class="nav-item"><a class="nav-link" href="wellness.html">🍃 Wellness</a></li>
+        <li class="nav-item ms-1"><a href="profile.html"><img id="navAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%234caf7d'/%3E%3Ctext x='20' y='27' font-size='18' text-anchor='middle' fill='white'%3E👤%3C/text%3E%3C/svg%3E" class="nav-avatar" alt="Profile"></a></li>
+        <li class="nav-item ms-1"><button class="nav-icon-btn" id="settingsBtn" title="Settings">⚙️</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section hero-profile" style="padding:2.5rem 0 2rem">
+  <div class="container">
+    <div class="d-flex align-items-center gap-4 flex-wrap">
+      <div class="avatar-wrap" onclick="document.getElementById('avatarInput').click()">
+        <img id="profileAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%234caf7d'/%3E%3Ctext x='50' y='65' font-size='40' text-anchor='middle' fill='white'%3E🌿%3C/text%3E%3C/svg%3E" alt="Avatar">
+        <div class="avatar-overlay">📷 Edit</div>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none">
+      </div>
+      <div>
+        <h1 style="font-size:1.8rem" class="mb-1">Welcome back, <span id="heroName">Friend</span>! 👋</h1>
+        <p style="color:rgba(255,255,255,.8)" id="heroGoal">Set your wellness goals below ✨</p>
+        <div class="d-flex gap-2 flex-wrap mt-2">
+          <span class="hero-badge" id="heroSkin">🌿 Skin: —</span>
+          <span class="hero-badge" id="heroGender">👤 —</span>
+          <span class="streak-badge" id="streakShow">🔥 0-Day Streak</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-gap">
+<div class="container">
+<div class="row g-4">
+
+  <!-- LEFT -->
+  <div class="col-lg-4">
+    <div class="healora-card mb-4">
+      <h5 class="mb-3">👤 Personal Information</h5>
+      <form id="profileForm">
+        <div class="mb-2"><label class="form-label-healora">Full Name</label><input id="pName" type="text" class="form-control-healora" placeholder="Your name"></div>
+        <div class="mb-2"><label class="form-label-healora">Email</label><input id="pEmail" type="email" class="form-control-healora" placeholder="your@email.com"></div>
+        <div class="row g-2 mb-2">
+          <div class="col-6"><label class="form-label-healora">Age</label><input id="pAge" type="number" class="form-control-healora" placeholder="Age" min="10" max="99"></div>
+          <div class="col-6"><label class="form-label-healora">Gender</label><select id="pGender" class="form-select-healora"><option value="">Select</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+        </div>
+        <div class="mb-2"><label class="form-label-healora">Skin Type</label><select id="pSkin" class="form-select-healora"><option value="">Select skin type</option><option value="oily">💧 Oily</option><option value="dry">🏜️ Dry</option><option value="combination">⚖️ Combination</option><option value="sensitive">🌿 Sensitive</option></select></div>
+        <div class="mb-3"><label class="form-label-healora">Health Goal</label><input id="pGoal" type="text" class="form-control-healora" placeholder="e.g. Drink 8 glasses daily"></div>
+        <button type="submit" class="btn-healora w-100">💾 Save Profile</button>
+      </form>
+    </div>
+
+    <div class="healora-card mb-4">
+      <h5 class="mb-3">⚖️ BMI Calculator</h5>
+      <div class="mb-2"><label class="form-label-healora">Height (cm)</label><input id="bmiH" type="number" class="form-control-healora" placeholder="e.g. 165"></div>
+      <div class="mb-3"><label class="form-label-healora">Weight (kg)</label><input id="bmiW" type="number" class="form-control-healora" placeholder="e.g. 60"></div>
+      <button class="btn-healora w-100" onclick="calcBMI()">⚖️ Calculate BMI</button>
+      <div id="bmiResult" style="display:none;margin-top:1rem">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:.6rem">
+          <div style="font-size:2rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--green-mid)" id="bmiScore">0</div>
+          <div><div style="font-weight:700;color:var(--green-deep)" id="bmiCat">—</div><div style="font-size:.78rem;color:var(--text-light)" id="bmiInterp">—</div></div>
+        </div>
+        <div class="progress-healora mb-2" style="height:7px"><div class="progress-healora-fill" id="bmiBar" style="width:0%"></div></div>
+        <div id="bmiRecs" style="font-size:.83rem;color:var(--text-mid);margin-top:.6rem;line-height:1.7"></div>
+      </div>
+    </div>
+
+    <div class="healora-card">
+      <h5 class="mb-3">🎯 My Wellness Goals</h5>
+      <div class="mb-2"><label class="form-label-healora">💧 Water Goal (glasses/day)</label><input id="gWater" type="number" class="form-control-healora" placeholder="8" min="1" max="20"></div>
+      <div class="mb-2"><label class="form-label-healora">👟 Steps Goal (per day)</label><input id="gSteps" type="number" class="form-control-healora" placeholder="6000" step="500"></div>
+      <div class="mb-2"><label class="form-label-healora">😴 Sleep Goal (hours)</label><input id="gSleep" type="number" class="form-control-healora" placeholder="7" min="4" max="12" step="0.5"></div>
+      <div class="mb-3"><label class="form-label-healora">🏃 Exercise Goal (min/day)</label><input id="gEx" type="number" class="form-control-healora" placeholder="30" min="5" max="180"></div>
+      <button class="btn-healora w-100" onclick="saveGoals()">💾 Save Goals</button>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="col-lg-8">
+    <!-- Health Summary -->
+    <div class="healora-card mb-4">
+      <h5 class="mb-3">📊 Today's Health Summary</h5>
+      <div class="row g-3 text-center" id="ringsRow">
+        <!-- rings rendered by JS -->
+      </div>
+      <div class="divider"></div>
+      <h6 style="color:var(--green-deep);margin-bottom:.75rem">📅 Weekly Habit Averages</h6>
+      <div class="mb-2"><div class="d-flex justify-content-between" style="font-size:.81rem;color:var(--text-mid);margin-bottom:3px"><span>💧 Water</span><span id="avgW">—</span></div><div class="progress-healora" style="height:6px"><div class="progress-healora-fill" id="avgWBar" style="width:0%"></div></div></div>
+      <div class="mb-2"><div class="d-flex justify-content-between" style="font-size:.81rem;color:var(--text-mid);margin-bottom:3px"><span>😴 Sleep</span><span id="avgSl">—</span></div><div class="progress-healora" style="height:6px"><div class="progress-healora-fill" id="avgSlBar" style="width:0%;background:linear-gradient(90deg,#2d7a4f,#4caf7d)"></div></div></div>
+      <div class="mb-2"><div class="d-flex justify-content-between" style="font-size:.81rem;color:var(--text-mid);margin-bottom:3px"><span>🏃 Exercise</span><span id="avgEx">—</span></div><div class="progress-healora" style="height:6px"><div class="progress-healora-fill" id="avgExBar" style="width:0%;background:linear-gradient(90deg,#c9a84c,#f0d78a)"></div></div></div>
+      <div><div class="d-flex justify-content-between" style="font-size:.81rem;color:var(--text-mid);margin-bottom:3px"><span>👟 Steps</span><span id="avgSt">—</span></div><div class="progress-healora" style="height:6px"><div class="progress-healora-fill" id="avgStBar" style="width:0%;background:linear-gradient(90deg,#8fbc8f,#4caf7d)"></div></div></div>
+    </div>
+
+    <!-- Badges -->
+    <div class="healora-card mb-4">
+      <h5 class="mb-3">🏅 Achievement Badges</h5>
+      <div class="row g-2" id="badgesGrid"></div>
+    </div>
+
+    <!-- Smart Recommendations -->
+    <div class="healora-card mb-4">
+      <h5 class="mb-3">🧠 Smart Recommendations</h5>
+      <div id="smartRecs"><p style="color:var(--text-light);font-size:.87rem">Save your habits to see personalised recommendations ✨</p></div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-box mb-4">
+      <p class="quote-text" id="quoteText">Loading…</p>
+      <p class="quote-author" id="quoteAuthor"></p>
+      <button onclick="fetchQuote()" class="btn-healora-outline mt-2" style="color:#fff;border-color:rgba(255,255,255,.5);font-size:.8rem;padding:.3rem .8rem">🔄 New Quote</button>
+    </div>
+
+    <!-- Before & After -->
+    <div class="healora-card">
+      <h5 class="mb-3">📸 Before & After Progress</h5>
+      <div style="background:var(--green-mist);border-radius:var(--radius-sm);padding:1.3rem;text-align:center;border:2px dashed var(--green-pale)">
+        <div style="font-size:2rem;margin-bottom:.4rem">📸</div>
+        <p style="font-size:.83rem;color:var(--text-mid);margin-bottom:.9rem">Upload weekly progress photos to track your glow-up journey</p>
+        <input type="file" id="ppInput" accept="image/*" style="display:none">
+        <button class="btn-healora" onclick="document.getElementById('ppInput').click()">+ Add Photo</button>
+      </div>
+      <div class="row g-2 mt-2" id="ppGallery"></div>
+    </div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<div class="healora-toast" id="healToast"><span class="toast-emoji">🌿</span><span class="toast-msg"></span></div>
+<footer class="healora-footer"><div class="container"><p>🌿 <strong>Healora</strong> – Health & Natural Glow Tracker &nbsp;|&nbsp; Made with 💚</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="nav.js"></script>
+<script>
+const TODAY=new Date().toISOString().slice(0,10);
+
+/* ── Load & Save Profile ── */
+function loadProfileData(){
+  const p=load('healora_profile',{});
+  document.getElementById('pName').value  = p.name  ||'';
+  document.getElementById('pEmail').value = p.email ||'';
+  document.getElementById('pAge').value   = p.age   ||'';
+  document.getElementById('pGender').value= p.gender||'';
+  document.getElementById('pSkin').value  = p.skinType||'';
+  document.getElementById('pGoal').value  = p.goal  ||'';
+  document.getElementById('heroName').textContent  = p.name ||'Friend';
+  document.getElementById('heroGoal').textContent  = p.goal ? '🎯 Goal: '+p.goal : 'Set your wellness goals below ✨';
+  document.getElementById('heroSkin').textContent  = '🌿 Skin: '+(p.skinType?p.skinType.charAt(0).toUpperCase()+p.skinType.slice(1):'—');
+  document.getElementById('heroGender').textContent= '👤 '+(p.gender||'—');
+  // Nav + profile avatar
+  const av=localStorage.getItem('healora_avatar');
+  if(av){ document.getElementById('profileAvatar').src=av; document.getElementById('navAvatarImg').src=av; }
+  return p;
+}
+
+document.getElementById('profileForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const existing=load('healora_profile',{});
+  const p={
+    name:  document.getElementById('pName').value.trim()  || existing.name,
+    email: document.getElementById('pEmail').value.trim() || existing.email,
+    age:   document.getElementById('pAge').value           || existing.age,
+    gender:document.getElementById('pGender').value       || existing.gender,
+    skinType:document.getElementById('pSkin').value       || existing.skinType,
+    goal:  document.getElementById('pGoal').value.trim()  || existing.goal,
+  };
+  save('healora_profile',p);
+  // Also update user record
+  const email=localStorage.getItem('healora_current_user');
+  if(email){
+    let users=load('healora_users',[]);
+    const i=users.findIndex(u=>u.email===email);
+    if(i>-1){users[i].name=p.name; users[i].age=p.age; users[i].gender=p.gender; save('healora_users',users);}
+  }
+  loadProfileData(); showToast('✅ Profile saved successfully!');
+});
+
+/* ── Avatar ── */
+document.getElementById('avatarInput').addEventListener('change',function(){
+  const file=this.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    localStorage.setItem('healora_avatar',e.target.result);
+    document.getElementById('profileAvatar').src=e.target.result;
+    document.getElementById('navAvatarImg').src=e.target.result;
+    showToast('📷 Profile photo updated!');
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ── Goals ── */
+function loadGoals(){
+  const g=load('healora_goals',{water:8,steps:6000,sleep:7,exercise:30});
+  document.getElementById('gWater').value=g.water;
+  document.getElementById('gSteps').value=g.steps;
+  document.getElementById('gSleep').value=g.sleep;
+  document.getElementById('gEx').value=g.exercise;
+  return g;
+}
+function saveGoals(){
+  const g={water:parseInt(document.getElementById('gWater').value)||8,steps:parseInt(document.getElementById('gSteps').value)||6000,sleep:parseFloat(document.getElementById('gSleep').value)||7,exercise:parseInt(document.getElementById('gEx').value)||30};
+  save('healora_goals',g); showToast('🎯 Goals saved!'); renderSummary();
+}
+
+/* ── BMI ── */
+function calcBMI(){
+  const h=parseFloat(document.getElementById('bmiH').value)/100;
+  const w=parseFloat(document.getElementById('bmiW').value);
+  if(!h||!w||h<=0){ showToast('⚠️ Enter valid height and weight'); return; }
+  const bmi=(w/(h*h)).toFixed(1);
+  let cat,interp,recs,pct,color;
+  if(bmi<18.5){cat='Underweight';interp='Consider increasing caloric intake';pct=20;color='#4fc3f7';recs='🥩 Eat more protein-rich foods (eggs, legumes, nuts)<br>😴 Prioritise 7–8 hours of quality sleep<br>💪 Add strength training 3×/week<br>🥑 Include healthy fats: avocado, olive oil, nuts';}
+  else if(bmi<25){cat='Healthy ✅';interp='Excellent! Maintain your current lifestyle';pct=50;color='#4caf7d';recs='✅ Keep your current diet and exercise routine<br>💧 Stay hydrated with 8 glasses/day<br>🏃 Continue working out 4–5×/week<br>😴 Maintain great sleep habits';}
+  else if(bmi<30){cat='Overweight';interp='Moderate lifestyle adjustments recommended';pct=73;color='#ffb74d';recs='🏃 Focus on cardio 5×/week (30–45 min)<br>🥗 Manage calorie intake mindfully<br>💧 Increase water to 10+ glasses/day<br>🚶 Walk 8,000–10,000 steps daily';}
+  else{cat='Obese';interp='Please consult a healthcare professional';pct=90;color='#ef5350';recs='🏥 Consult a doctor or dietitian<br>🚶 Start with low-impact activity (walking, swimming)<br>🥗 Follow a whole-food meal plan<br>😴 Improve your sleep schedule';}
+  document.getElementById('bmiScore').textContent=bmi;
+  document.getElementById('bmiCat').textContent=cat;
+  document.getElementById('bmiInterp').textContent=interp;
+  document.getElementById('bmiBar').style.cssText=`width:${pct}%;background:${color}`;
+  document.getElementById('bmiRecs').innerHTML='<strong>Recommendations:</strong><br>'+recs;
+  document.getElementById('bmiResult').style.display='block';
+  save('healora_bmi',{bmi,cat}); renderSummary(); showToast('⚖️ BMI: '+bmi+' ('+cat+')');
+}
+
+/* ── Rings ── */
+function makeRing(label,val,max,color,unit){
+  const pct=Math.min((val/max)*100,100);
+  const c=188.4, offset=c-(c*pct/100);
+  return `<div class="col-6 col-md-3 text-center">
+    <div class="mini-ring"><svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--green-mist)" stroke-width="6"/><circle cx="36" cy="36" r="30" fill="none" stroke="${color}" stroke-width="6" stroke-dasharray="${c}" stroke-dashoffset="${offset}" style="transition:stroke-dashoffset .8s ease"/></svg>
+    <div class="mini-ring-inner" style="font-size:.9rem">${val}${unit||''}</div></div>
+    <div style="font-size:.73rem;color:var(--text-light);margin-top:.3rem">${label}</div>
+  </div>`;
+}
+
+function renderSummary(){
+  const h=load('healora_habits_'+TODAY,{water:0,sleep:0,exercise:0,steps:0});
+  const g=load('healora_goals',{water:8,steps:6000,sleep:7,exercise:30});
+  const chalDone=Object.values(load('healora_challenges',{})).filter(Boolean).length;
+  const streak=getStreak();
+  const score=calcGlowScore(h);
+  const bmi=load('healora_bmi',{});
+
+  document.getElementById('streakShow').textContent='🔥 '+streak+'-Day Streak';
+  document.getElementById('ringsRow').innerHTML=
+    makeRing('✨ Glow',score,100,'#4caf7d','')+
+    makeRing('💧 Water',h.water,g.water,'#29b6f6','')+
+    makeRing('😴 Sleep',h.sleep,g.sleep,'#2d7a4f','h')+
+    makeRing('🏃 Exercise',h.exercise,g.exercise,'#c9a84c','m')+
+    makeRing('👟 Steps',h.steps>=1000?(h.steps/1000).toFixed(1)+'k':h.steps,1,'#8fbc8f','')+
+    makeRing('🎯 Challenge',chalDone,30,'#ff6b35','d')+
+    makeRing('🔥 Streak',streak,30,'#e040fb','d')+
+    `<div class="col-6 col-md-3 text-center"><div style="height:72px;background:var(--green-mist);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--green-deep)">${bmi.bmi||'—'}</div><div style="font-size:.65rem;color:var(--text-light)">${bmi.cat||'BMI'}</div></div><div style="font-size:.73rem;color:var(--text-light);margin-top:.3rem">⚖️ BMI</div></div>`;
+
+  // Weekly averages
+  const weekly=load('healora_weekly',[]);
+  if(weekly.length){
+    const avg=arr=>(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1);
+    const aw=avg(weekly.map(d=>d.water)), asl=avg(weekly.map(d=>d.sleep));
+    const ae=avg(weekly.map(d=>d.exercise)), ast=avg(weekly.map(d=>d.steps));
+    document.getElementById('avgW').textContent=aw+' glasses';
+    document.getElementById('avgSl').textContent=asl+' hrs';
+    document.getElementById('avgEx').textContent=ae+' min';
+    document.getElementById('avgSt').textContent=parseInt(ast).toLocaleString()+' steps';
+    const sb=(id,pct)=>{const e=document.getElementById(id);if(e)e.style.width=Math.min(pct,100).toFixed(0)+'%';};
+    sb('avgWBar',(aw/g.water)*100); sb('avgSlBar',(asl/g.sleep)*100);
+    sb('avgExBar',(ae/g.exercise)*100); sb('avgStBar',(ast/g.steps)*100);
+  }
+  renderBadges(h,chalDone,streak);
+  genSmartRecs(h);
+}
+
+/* ── Badges ── */
+const BADGES=[
+  {icon:'💧',name:'Hydration Hero',desc:'Drink 8 glasses for 3+ days',check:(w,sl,ex,st,ch,str)=>w>=3},
+  {icon:'😴',name:'Sleep Master',desc:'Sleep 7+ hours for 5+ days',check:(w,sl)=>sl>=5},
+  {icon:'✨',name:'Glow Queen',desc:'Score 100 on Glow Score',check:(w,sl,ex,st)=>w>=1&&sl>=1&&ex>=1&&st>=1},
+  {icon:'🏃',name:'Fitness Starter',desc:'Exercise 3+ days this week',check:(w,sl,ex)=>ex>=3},
+  {icon:'🌿',name:'Wellness Warrior',desc:'7-day streak achieved',check:(w,sl,ex,st,ch,str)=>str>=7},
+  {icon:'👟',name:'Step Champion',desc:'Walk 6k+ steps 3+ days',check:(w,sl,ex,st)=>st>=3},
+  {icon:'🌸',name:'Skincare Star',desc:'Complete skincare 5+ days',check:(w,sl,ex,st,ch,str,sk)=>sk>=5},
+  {icon:'🎯',name:'Challenge Crusher',desc:'Complete 15+ challenges',check:(w,sl,ex,st,ch)=>ch>=15},
+];
+function renderBadges(h,chalDone,streak){
+  const weekly=load('healora_weekly',[]);
+  const wd=weekly.filter(d=>d.water>=8).length, sd=weekly.filter(d=>d.sleep>=7).length;
+  const ed=weekly.filter(d=>d.exercise>=20).length, std=weekly.filter(d=>d.steps>=6000).length;
+  const skd=weekly.filter(d=>d.skincare).length;
+  const score=calcGlowScore(h);
+  const pg=document.getElementById('badgesGrid'); if(!pg) return;
+  pg.innerHTML=BADGES.map(b=>{
+    const earned=b.check(wd,sd,ed,std,chalDone,streak,skd);
+    return `<div class="col-6 col-md-3"><div class="badge-card ${earned?'earned':''}"><div class="badge-icon">${b.icon}</div><div style="font-size:.76rem;font-weight:600;color:var(--green-deep);margin-top:.35rem">${b.name}</div><div style="font-size:.68rem;color:var(--text-light)">${b.desc}</div>${earned?'<div style="font-size:.68rem;color:var(--green-mid);font-weight:600;margin-top:.25rem">✅ Earned!</div>':''}</div></div>`;
+  }).join('');
+}
+
+/* ── Smart Recs ── */
+function genSmartRecs(h){
+  const p=load('healora_profile',{}); const bmi=load('healora_bmi',{});
+  const recs=[];
+  if((h.water||0)<6) recs.push({i:'💧',t:'Low hydration may affect skin glow and energy. Aim for 8 glasses today!'});
+  if((h.water||0)>=8) recs.push({i:'💧',t:'Excellent hydration! Your skin cells are thanking you right now 🌿'});
+  if((h.sleep||0)<6) recs.push({i:'😴',t:'You\'re undersleeping. Aim for 7–8 hours — skin repairs itself during deep sleep.'});
+  if((h.sleep||0)>=7) recs.push({i:'😴',t:'Your sleep routine is improving! Great work — this is when collagen rebuilds.'});
+  if((h.exercise||0)===0) recs.push({i:'🏃',t:'No exercise logged today. Even a 20-minute walk boosts circulation and skin glow.'});
+  if((h.steps||0)<3000) recs.push({i:'👟',t:'Step count is low. Try to reach 6,000 steps — take the stairs or a short walk!'});
+  if(p.skinType==='oily') recs.push({i:'🌿',t:'For oily skin, stay hydrated and avoid touching your face. Use lightweight moisturiser.'});
+  if(p.skinType==='dry') recs.push({i:'🌸',t:'Your dry skin benefits from hydration inside and out. Drink water and use ceramide moisturiser.'});
+  if(p.skinType==='sensitive') recs.push({i:'🌿',t:'Sensitive skin tip: keep your routine minimal and always patch-test new products.'});
+  if(bmi.cat==='Overweight') recs.push({i:'⚖️',t:'Cardio exercises like brisk walking can help manage weight and boost skin health.'});
+  if(bmi.cat==='Underweight') recs.push({i:'🥗',t:'Focus on protein-rich foods and strength training to build a healthy foundation.'});
+  if(!recs.length) recs.push({i:'🌟',t:'Looking great! Log your habits daily to receive personalised wellness insights.'});
+  const el=document.getElementById('smartRecs'); if(!el) return;
+  el.innerHTML=recs.map(r=>`<div style="display:flex;gap:.65rem;align-items:flex-start;padding:.65rem;background:var(--green-mist);border-radius:10px;margin-bottom:.45rem"><span style="font-size:1.2rem">${r.i}</span><span style="font-size:.86rem;color:var(--text-mid)">${r.t}</span></div>`).join('');
+}
+
+/* ── Progress Photos ── */
+document.getElementById('ppInput').addEventListener('change',function(){
+  const file=this.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    let photos=load('healora_progress_photos',[]);
+    photos.push({src:e.target.result,date:new Date().toLocaleDateString('en-IN')});
+    save('healora_progress_photos',photos); renderPhotos(); showToast('📸 Progress photo added!');
+  };
+  reader.readAsDataURL(file);
+});
+function renderPhotos(){
+  const photos=load('healora_progress_photos',[]); const c=document.getElementById('ppGallery'); if(!c) return;
+  c.innerHTML=photos.map((p,i)=>`<div class="col-6 col-md-4"><div style="border-radius:12px;overflow:hidden;border:2px solid var(--green-pale);position:relative"><img src="${p.src}" style="width:100%;height:130px;object-fit:cover"><div style="padding:.4rem .65rem;background:var(--white);font-size:.72rem;color:var(--text-light)">${p.date}</div><button onclick="delPhoto(${i})" style="position:absolute;top:.35rem;right:.35rem;background:rgba(0,0,0,.5);border:none;border-radius:50%;width:22px;height:22px;color:#fff;cursor:pointer;font-size:.65rem">✕</button></div></div>`).join('');
+}
+function delPhoto(i){ let p=load('healora_progress_photos',[]); p.splice(i,1); save('healora_progress_photos',p); renderPhotos(); }
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  loadProfileData(); loadGoals(); updateStreak(); renderSummary(); renderPhotos(); fetchQuote();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Healora – Home</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="reminder-bar" id="reminderBar">💧 Stay hydrated! Remember to drink water and complete your wellness habits today 🌿</div>
+<nav class="navbar navbar-expand-lg healora-nav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">Healora<span class="brand-dot">.</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1 align-items-center flex-wrap">
+        <li class="nav-item"><a class="nav-link active" href="index.html">🏠 Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="habits.html">📊 Habits</a></li>
+        <li class="nav-item"><a class="nav-link" href="analyzer.html">🔬 Skin</a></li>
+        <li class="nav-item"><a class="nav-link" href="challenges.html">🎯 Challenges</a></li>
+        <li class="nav-item"><a class="nav-link" href="tips.html">💡 Tips</a></li>
+        <li class="nav-item"><a class="nav-link" href="journal.html">📔 Journal</a></li>
+        <li class="nav-item"><a class="nav-link" href="wellness.html">🍃 Wellness</a></li>
+        <li class="nav-item ms-1"><a href="profile.html" title="My Profile"><img id="navAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%234caf7d'/%3E%3Ctext x='20' y='27' font-size='18' text-anchor='middle' fill='white'%3E👤%3C/text%3E%3C/svg%3E" class="nav-avatar" alt="Profile"></a></li>
+        <li class="nav-item ms-1"><button class="nav-icon-btn" id="settingsBtn" title="Settings">⚙️</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section hero-home">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="hero-badge">🌿 Your Wellness Journey</span>
+        <h1 class="mb-3">Welcome back,<br><span id="heroName">Friend</span>! 👋<br>Ready to Glow Today?</h1>
+        <p class="lead mb-4">Track your daily habits, discover your skin type, and build the healthiest version of yourself — one day at a time.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="habits.html" class="btn-healora">📊 Track Today</a>
+          <a href="challenges.html" class="btn-healora-outline" style="color:#fff;border-color:rgba(255,255,255,.6)">🎯 30-Day Challenge</a>
+          <a href="profile.html" class="btn-healora-outline" style="color:#fff;border-color:rgba(255,255,255,.6)">👤 My Profile</a>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center">
+        <div class="glow-score-ring" id="glowRing"><div class="glow-score-inner"><span class="glow-number" id="glowNumber">0</span><span class="glow-label">Glow Score</span></div></div>
+        <p id="glowMsg" class="mt-2" style="color:rgba(255,255,255,.85);font-size:.88rem"></p>
+        <span class="streak-badge mt-2" id="homeStreak">🔥 0-Day Streak</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section-gap-sm bg-mist">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="healora-card py-3"><div class="stat-big" id="sW">0</div><div class="stat-unit">💧 Glasses today</div><div class="progress-healora mt-2" style="height:5px"><div class="progress-healora-fill" id="sWBar" style="width:0%"></div></div></div></div>
+      <div class="col-6 col-md-3"><div class="healora-card py-3"><div class="stat-big" id="sSl">0</div><div class="stat-unit">😴 Sleep hours</div><div class="progress-healora mt-2" style="height:5px"><div class="progress-healora-fill" id="sSlBar" style="width:0%;background:linear-gradient(90deg,#2d7a4f,#4caf7d)"></div></div></div></div>
+      <div class="col-6 col-md-3"><div class="healora-card py-3"><div class="stat-big" id="sEx">0</div><div class="stat-unit">🏃 Exercise (min)</div><div class="progress-healora mt-2" style="height:5px"><div class="progress-healora-fill" id="sExBar" style="width:0%;background:linear-gradient(90deg,#c9a84c,#f0d78a)"></div></div></div></div>
+      <div class="col-6 col-md-3"><div class="healora-card py-3"><div class="stat-big" id="sSt">0</div><div class="stat-unit">👟 Steps</div><div class="progress-healora mt-2" style="height:5px"><div class="progress-healora-fill" id="sStBar" style="width:0%;background:linear-gradient(90deg,#8fbc8f,#4caf7d)"></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="section-gap-sm">
+  <div class="container">
+    <div class="quote-box">
+      <p class="quote-text" id="quoteText">Loading inspiration…</p>
+      <p class="quote-author" id="quoteAuthor"></p>
+      <button class="btn-healora-outline mt-3" id="refreshQuote" style="color:#fff;border-color:rgba(255,255,255,.5);font-size:.82rem;padding:.35rem .9rem">🔄 New Quote</button>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD CARDS -->
+<section class="section-gap">
+  <div class="container">
+    <h2 class="text-center mb-1">Your Wellness Dashboard</h2>
+    <p class="text-center mb-5" style="color:var(--text-light)">Everything you need to track your glow-up journey ✨</p>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="healora-card h-100"><div class="card-icon">📊</div><h4>Habit Tracker</h4><p style="color:var(--text-light);font-size:.88rem">Log water, sleep, exercise and steps daily. Build streaks and earn badges.</p><a href="habits.html" class="btn-healora mt-2">Track Habits →</a></div></div>
+      <div class="col-md-6 col-lg-4"><div class="healora-card h-100"><div class="card-icon">🔬</div><h4>Skin Analyzer</h4><p style="color:var(--text-light);font-size:.88rem">Take a skin quiz and get a personalized routine with product recommendations.</p><a href="analyzer.html" class="btn-healora mt-2">Analyse Skin →</a></div></div>
+      <div class="col-md-6 col-lg-4"><div class="healora-card h-100"><div class="card-icon">🎯</div><h4>30-Day Challenge</h4><p style="color:var(--text-light);font-size:.88rem">Daily self-care tasks with progress tracking. Transform your wellness in a month.</p><a href="challenges.html" class="btn-healora mt-2">Start Challenge →</a></div></div>
+      <div class="col-md-6 col-lg-4"><div class="healora-card h-100"><div class="card-icon">🤖</div><h4>Wellness Chatbot</h4><p style="color:var(--text-light);font-size:.88rem">Ask about skincare, hydration, exercise, sleep and nutrition. Instant AI advice.</p><a href="chatbot.html" class="btn-healora mt-2">Chat Now →</a></div></div>
+      <div class="col-md-6 col-lg-4"><div class="healora-card h-100"><div class="card-icon">📔</div><h4>Wellness Journal</h4><p style="color:var(--text-light);font-size:.88rem">Write daily reflections, track your mood, and record skincare observations.</p><a href="journal.html" class="btn-healora mt-2">Open Journal →</a></div></div>
+      <div class="col-md-6 col-lg-4"><div class="healora-card h-100"><div class="card-icon">🍃</div><h4>Recipes & Music</h4><p style="color:var(--text-light);font-size:.88rem">Healthy glow-boosting recipes and wellness playlists for focus, sleep and relaxation.</p><a href="wellness.html" class="btn-healora mt-2">Explore →</a></div></div>
+      <div class="col-md-6 col-lg-4"><div class="healora-card h-100"><div class="card-icon">💡</div><h4>Health Tips</h4><p style="color:var(--text-light);font-size:.88rem">Expert advice on nutrition, skincare, fitness and stress management.</p><a href="tips.html" class="btn-healora mt-2">Explore Tips →</a></div></div>
+      <div class="col-md-6 col-lg-4"><div class="healora-card h-100"><div class="card-icon">📈</div><h4>Weekly Progress</h4><p style="color:var(--text-light);font-size:.88rem">Visualise your 7-day habits with charts. See your glow score trends improve.</p><a href="habits.html#weekly" class="btn-healora mt-2">View Progress →</a></div></div>
+      <div class="col-md-6 col-lg-4"><div class="healora-card h-100"><div class="card-icon">👤</div><h4>My Profile</h4><p style="color:var(--text-light);font-size:.88rem">BMI calculator, badges, smart recommendations, progress photos and goals.</p><a href="profile.html" class="btn-healora mt-2">Go to Profile →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="healora-toast" id="healToast"><span class="toast-emoji">🌿</span><span class="toast-msg"></span></div>
+<footer class="healora-footer"><div class="container"><p>🌿 <strong>Healora</strong> – Health & Natural Glow Tracker &nbsp;|&nbsp; Made with 💚</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="nav.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const TODAY=new Date().toISOString().slice(0,10);
+  const h=load('healora_habits_'+TODAY,{water:0,sleep:0,exercise:0,steps:0});
+  const g=load('healora_goals',{water:8,steps:6000,sleep:7,exercise:30});
+  const p=load('healora_profile',{});
+  document.getElementById('heroName').textContent = p.name||'Friend';
+  document.getElementById('sW').textContent=h.water;
+  document.getElementById('sSl').textContent=h.sleep;
+  document.getElementById('sEx').textContent=h.exercise;
+  document.getElementById('sSt').textContent=h.steps.toLocaleString();
+  const sb=(id,pct)=>{const e=document.getElementById(id);if(e)e.style.width=Math.min(pct,100).toFixed(0)+'%';};
+  sb('sWBar',(h.water/g.water)*100); sb('sSlBar',(h.sleep/g.sleep)*100);
+  sb('sExBar',(h.exercise/g.exercise)*100); sb('sStBar',(h.steps/g.steps)*100);
+  const score=calcGlowScore(h);
+  const gr=document.getElementById('glowRing'); if(gr) gr.style.setProperty('--score-pct',score+'%');
+  const gn=document.getElementById('glowNumber'); if(gn) gn.textContent=score;
+  const gm=document.getElementById('glowMsg'); if(gm) gm.textContent=score>=75?'✨ Great progress today!':score>=50?'💪 Keep it up!':'🌱 Start with a glass of water!';
+  document.getElementById('homeStreak').textContent='🔥 '+getStreak()+'-Day Streak';
+  fetchQuote();
+  document.getElementById('refreshQuote')?.addEventListener('click',fetchQuote);
+  if(!sessionStorage.getItem('rb')){ document.getElementById('reminderBar').classList.add('show'); sessionStorage.setItem('rb','1'); setTimeout(()=>document.getElementById('reminderBar').classList.remove('show'),6000); }
+});
+</script>
+</body></html>
