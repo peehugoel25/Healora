@@ -27,9 +27,7 @@
     .chat-input:focus{border-color:var(--green-light);box-shadow:0 0 0 3px rgba(76,175,125,.15);}
     .send-btn{width:44px;height:44px;border-radius:50%;background:var(--green-deep);border:none;color:#fff;font-size:1.1rem;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
     .send-btn:hover{background:var(--green-mid);transform:scale(1.08);}
-    .api-box{background:var(--green-mist);border-radius:var(--radius-sm);padding:1rem;margin-top:.75rem;}
-    .api-status{display:inline-block;padding:.2rem .65rem;border-radius:50px;font-size:.75rem;font-weight:600;}
-    .api-status.on{background:#d4edda;color:#1a4731;} .api-status.off{background:#fff3cd;color:#856404;}
+
   </style>
 </head>
 <body>
@@ -67,12 +65,6 @@
 <div class="chat-wrap">
 
   <!-- API Status bar -->
-  <div class="d-flex align-items-center gap-2 mb-3" style="font-size:.83rem;color:var(--text-light)">
-    <span>Mode:</span>
-    <span class="api-status" id="apiStatusBadge">⚡ Smart Responses</span>
-    <span id="apiStatusText">Predefined knowledge base active</span>
-  </div>
-
   <!-- Chat Window -->
   <div class="chat-window" id="chatWindow"></div>
 
@@ -98,26 +90,8 @@
     <button class="send-btn" onclick="sendMessage()" title="Send">➤</button>
   </div>
   <p style="font-size:.75rem;color:var(--text-light);text-align:center;margin-top:.4rem">
-    💡 Healora uses a smart knowledge base. Connect Gemini API below for real AI responses.
+    💡 Ask me anything about skincare, wellness, nutrition, sleep or fitness!
   </p>
-
-  <!-- Gemini API Setup -->
-  <details id="apiDetails">
-    <summary style="font-size:.85rem;color:var(--text-mid);cursor:pointer;font-weight:600;margin-top:.75rem">⚙️ Connect Gemini AI API</summary>
-    <div class="api-box mt-2">
-      <p style="font-size:.82rem;color:var(--text-mid);margin-bottom:.75rem">
-        Connect Google Gemini for real AI responses. Get a free key at
-        <a href="https://makersuite.google.com/app/apikey" target="_blank" style="color:var(--green-mid)">Google AI Studio →</a>
-      </p>
-      <div class="d-flex gap-2">
-        <input type="password" id="geminiKey" class="chat-input" style="border-radius:10px;padding:.55rem 1rem"
-          placeholder="Paste Gemini API key (AIza…)" value="">
-        <button class="btn-healora" onclick="saveGeminiKey()" style="padding:.55rem 1.1rem;font-size:.85rem">Save</button>
-        <button class="btn-healora-outline" onclick="clearGeminiKey()" style="padding:.55rem .9rem;font-size:.85rem">Clear</button>
-      </div>
-      <p style="font-size:.73rem;color:var(--text-light);margin-top:.4rem">🔒 Key stored locally only. Never sent to our servers.</p>
-    </div>
-  </details>
 
 </div>
 </div>
@@ -340,44 +314,6 @@ function findResponse(msg){
 Or tap one of the quick questions above! 🌿`;
 }
 
-/* ── Gemini API ──────────────────────────────────────────────────────── */
-async function callGemini(apiKey, userMsg){
-  const MODELS = ['gemini-2.0-flash','gemini-2.0-flash-lite','gemini-1.5-flash-latest','gemini-1.5-flash'];
-  const SYSTEM = `You are Healora, a friendly wellness and skincare AI assistant. You specialize in skincare routines, hydration advice, nutrition, exercise, sleep, stress management and overall wellness. Keep responses helpful, warm, practical and concise (under 200 words). Use bullet points for lists. Add relevant emojis. Never refuse wellness questions.`;
-  let lastErr = null;
-  for(const model of MODELS){
-    try{
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const body = {
-        system_instruction:{ parts:[{ text: SYSTEM }] },
-        contents:[{ role:'user', parts:[{ text: userMsg }] }],
-        generationConfig:{ maxOutputTokens:500, temperature:0.7 }
-      };
-      const res = await fetch(url,{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
-      if(!res.ok){
-        const err = await res.json();
-        const msg = err.error?.message || 'API error '+res.status;
-        if(res.status===400 || res.status===403 || msg.includes('API_KEY')) throw new Error('API_KEY_INVALID: '+msg);
-        lastErr = new Error(msg); continue;
-      }
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if(text){
-        return text
-          .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
-          .replace(/\*(.*?)\*/g,'<em>$1</em>')
-          .replace(/^#{1,3}\s(.+)/gm,'<strong>$1</strong>')
-          .replace(/\n\n/g,'<br><br>')
-          .replace(/\n/g,'<br>');
-      }
-    }catch(e){
-      if(e.message.includes('API_KEY')) throw e;
-      lastErr = e;
-    }
-  }
-  throw lastErr || new Error('All models failed');
-}
-
 /* ── UI Helpers ──────────────────────────────────────────────────────── */
 let userAvatar = null;
 
@@ -414,18 +350,6 @@ function showTyping(){
 
 function removeTyping(){ const el=document.getElementById('typingInd'); if(el) el.remove(); }
 
-function setApiStatus(geminiActive){
-  const badge = document.getElementById('apiStatusBadge');
-  const text  = document.getElementById('apiStatusText');
-  if(geminiActive){
-    badge.className='api-status on'; badge.textContent='✅ Gemini AI Active';
-    text.textContent='Real AI responses powered by Google Gemini';
-  } else {
-    badge.className='api-status off'; badge.textContent='⚡ Smart Responses';
-    text.textContent='Predefined knowledge base active';
-  }
-}
-
 /* ── Send Message ────────────────────────────────────────────────────── */
 async function sendMessage(){
   const input = document.getElementById('chatInput');
@@ -434,31 +358,8 @@ async function sendMessage(){
   input.value = '';
   appendMsg(msg, 'user');
   showTyping();
-
-  const apiKey = localStorage.getItem('healora_gemini_key');
-  let reply    = null;
-
-  if(apiKey){
-    try{
-      reply = await callGemini(apiKey, msg);
-      // markdown already converted inside callGemini — no double processing
-    }catch(err){
-      console.warn('Gemini error:',err.message);
-      if(err.message.includes('API_KEY_INVALID')){
-        showToast('❌ Invalid API key. Check your key in the settings below.',5000);
-        localStorage.removeItem('healora_gemini_key');
-        setApiStatus(false);
-      } else {
-        showToast('⚠️ Gemini error: '+err.message.slice(0,80),5000);
-      }
-    }
-  }
-
-  if(!reply){
-    await new Promise(r=>setTimeout(r, 600+Math.random()*500));
-    reply = findResponse(msg);
-  }
-
+  await new Promise(r=>setTimeout(r, 600+Math.random()*500));
+  const reply = findResponse(msg);
   removeTyping();
   appendMsg(reply, 'bot');
 }
@@ -468,36 +369,13 @@ function sendQ(msg){
   sendMessage();
 }
 
-/* ── API Key Management ─────────────────────────────────────────────── */
-function saveGeminiKey(){
-  const key = document.getElementById('geminiKey').value.trim();
-  if(!key){ showToast('⚠️ Please enter an API key'); return; }
-  if(!key.startsWith('AIza')){ showToast('⚠️ Gemini keys start with "AIza…"'); return; }
-  localStorage.setItem('healora_gemini_key', key);
-  setApiStatus(true);
-  document.getElementById('geminiKey').value='';
-  document.getElementById('apiDetails').removeAttribute('open');
-  showToast('✅ Gemini API connected! AI responses enabled.');
-  appendMsg('🤖 <strong>Gemini AI connected!</strong> I now have advanced AI capabilities. Ask me anything about wellness! 🌿', 'bot');
-}
-
-function clearGeminiKey(){
-  localStorage.removeItem('healora_gemini_key');
-  document.getElementById('geminiKey').value='';
-  setApiStatus(false);
-  showToast('🔄 API key removed. Using smart responses.');
-}
-
 /* ── Profile-aware greeting ─────────────────────────────────────────── */
 function startChat(){
   const p    = JSON.parse(localStorage.getItem('healora_profile')||'{}');
   const name = p.name || 'friend';
-  const has  = !!localStorage.getItem('healora_gemini_key');
-  setApiStatus(has);
 
   appendMsg(`Hello, <strong>${name}</strong>! 👋 I'm your <strong>Healora Wellness Assistant</strong>.<br><br>
 I can help you with <strong>skincare tips</strong>, <strong>hydration advice</strong>, <strong>exercise suggestions</strong>, <strong>sleep guidance</strong>, and much more!<br><br>
-${has ? '🤖 <em>Gemini AI is connected — I can answer any wellness question!</em>' : '💡 <em>Tip: Connect Gemini API below for unlimited AI responses.</em>'}<br><br>
 What would you like to know today? 🌸`, 'bot');
 }
 

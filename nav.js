@@ -345,27 +345,8 @@ async function hcSend(){
   inp.value='';
   hcAppend(msg,'user');
   hcShowTyping();
-  const apiKey=localStorage.getItem('healora_gemini_key');
-  let reply=null;
-  if(apiKey){
-    const MODELS=['gemini-2.0-flash','gemini-2.0-flash-lite','gemini-1.5-flash-latest','gemini-1.5-flash'];
-    for(const model of MODELS){
-      try{
-        const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-        const body={
-          system_instruction:{parts:[{text:'You are Healora, a friendly wellness AI. Answer concisely (under 120 words), use bullet points, add emojis.'}]},
-          contents:[{role:'user',parts:[{text:msg}]}],
-          generationConfig:{maxOutputTokens:250,temperature:0.7}
-        };
-        const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-        if(!r.ok){ const e=await r.json(); if(r.status===400||r.status===403) break; continue; }
-        const data=await r.json();
-        const raw=data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if(raw){ reply=raw.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>'); break; }
-      }catch(e){ console.warn('Gemini widget error',e); }
-    }
-  }
-  if(!reply){ await new Promise(r=>setTimeout(r,500+Math.random()*400)); reply=chatFind(msg); }
+  await new Promise(r=>setTimeout(r,500+Math.random()*400));
+  const reply=chatFind(msg);
   const t=document.getElementById('hcTyping'); if(t) t.remove();
   hcAppend(reply,'bot');
 }
